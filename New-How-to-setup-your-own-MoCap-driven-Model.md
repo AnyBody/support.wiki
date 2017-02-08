@@ -3,9 +3,9 @@
     + [MotionAndParameterOptimization](#motionandparameteroptimization)
     + [InverseDynamics](#inversedynamics)
     + [How to setup the model?](#how-to-setup-the-model)
-    + [Letís open the Environment.any file and have a look at it:](#lets-open-the-environmentany-file-and-have-a-look-at-it)
-    + [Letís open the ModelSetup.any file and in there the marker.any file to have a look at it:](#lets-open-the-modelsetupany-file-and-in-there-the-markerany-file-to-have-a-look-at-it)
-    + [Letís open the TrialSpecific.any file and have a look at it:](#lets-open-the-trialspecificany-file-and-have-a-look-at-it)
+    + [Let‚Äôs open the Environment.any file and have a look at it:](#lets-open-the-environmentany-file-and-have-a-look-at-it)
+    + [Let‚Äôs open the ModelSetup.any file and in there the marker.any file to have a look at it:](#lets-open-the-modelsetupany-file-and-in-there-the-markerany-file-to-have-a-look-at-it)
+    + [Let‚Äôs open the TrialSpecific.any file and have a look at it:](#lets-open-the-trialspecificany-file-and-have-a-look-at-it)
 - [Possible Errors](#possible-errors)
     + [Missing markers](#missing-markers)
     + [Missing calibration matrix definition](#missing-calibration-matrix-definition)
@@ -28,13 +28,13 @@
 
 1. You need a C3D file of the recorded trial: In most cases it is easy to switch between trials recorded in Vicon, Qualisys, Simi, ... Many of our users have the Plug-In-Gait marker protocol or something similar. Different protocols are also applicable. Additional markers can easily be added to the model. Force data from Force Platforms is necessary to ensure a smooth processing of the trials. It is also possible to use BVH files from XSens, Animazoo, Kinect, ...
 
-2. Anthropometric data of the recorded subject. Weight and total height of the subject are necessary. Individual segment lengths, e.g. thigh, shank, Ö is helping the process, but not mandatory.
+2. Anthropometric data of the recorded subject. Weight and total height of the subject are necessary. Individual segment lengths, e.g. thigh, shank, ‚Ä¶ is helping the process, but not mandatory.
 
 ## What is the structure of the MoCap Model example?
 
 In the folder MoCap Model are three subfolders, one for the Input (eg C3D), one for the Model and one for the Output. There are also 2 main files, one only analyzing the Lower Body, and the other one analyzing the Full Body. For increased computational time it is better to use only the lower body when looking at knee or hip for example...
 
-Letís get started, and open the model with the Main file MoCapModel_LowerBody.Main.any. On top, you can find some define statements, let's ignore them for now. The model is divided into two parts, the MotionAndParameterOptimization Study and the InverseDynamics Study. You can switch between both studies by changing 0 (=Off) to 1 (=On). If you want to analyze a new motion capture trial and have a new C3D file, you need to start with the MotionAndParameterOptimization first!
+Let‚Äôs get started, and open the model with the Main file MoCapModel_LowerBody.Main.any. On top, you can find some define statements, let's ignore them for now. The model is divided into two parts, the MotionAndParameterOptimization Study and the InverseDynamics Study. You can switch between both studies by changing 0 (=Off) to 1 (=On). If you want to analyze a new motion capture trial and have a new C3D file, you need to start with the MotionAndParameterOptimization first!
 
 ```
     //Set this to 1 if you want to run the motion and Parameter Optimization identification
@@ -61,7 +61,7 @@ In this study, the C3D file will be loaded and used. The Markers of the recordin
 
 ## InverseDynamics
 
-In this study, the motion will come from the previously generated .txt files and the forces from the C3D file will be added. The Body Model will be used with muscles. In this study, muscle activations and forces will be calculated and therefore joint reaction forces will be calculated. The process of using Motion and external forces as input is called ìinverse dynamicsî.
+In this study, the motion will come from the previously generated .txt files and the forces from the C3D file will be added. The Body Model will be used with muscles. In this study, muscle activations and forces will be calculated and therefore joint reaction forces will be calculated. The process of using Motion and external forces as input is called ‚Äúinverse dynamics‚Äù.
 
 ## How to setup the model?
 
@@ -69,7 +69,7 @@ There are two aspects, in order to setup a new protocol or gait lab, you need to
 
 Let's start with the Forceplates
 
-## Letís open the Environment.any file and have a look at it:
+## Let‚Äôs open the Environment.any file and have a look at it:
 
 The standard setup is using force plates of the type 4. Please look at C3D.org to read more about force plate types. You can create your own force plates type, but the most common plates are already setup in AnyBody. If you look into your C3D under Forceplate and Type you will see how many and what type you have. If you have a different type than type 4 you have to change a couple things.
 
@@ -204,7 +204,7 @@ Basic, type 3, 4 plates, no calibration matrix, sequence: touching plate A with 
 
   Please check also the name convention of your forces in the C3D file, this can be for example Fx1, Fy1, ... or only Fx, Fy, ... or F1x, F1y, .... or even sometimes Fx_1, Fy_2, ... !
 
-## Letís open the ModelSetup.any file and in there the marker.any file to have a look at it:
+## Let‚Äôs open the ModelSetup.any file and in there the marker.any file to have a look at it:
 
 The ModelSetup file contains the marker topology of the data set. It links free floating markers with the markers on the human. Usually, there is no need to make major changes here. If you want to run your own C3D files with different marker names, you might have to change marker names and marker positions. This has to be done in the "Markers.any" file. Further instructions can be found in the file.
 
@@ -249,12 +249,13 @@ CreateMarkerDriver LPSI (
  sRelOpt ={-0.06727544, -0.03, -0.045};
 };
 ```
+If you change the name of the anterior hip markers (RASIS & LASIS) you also have to change the names in the Mannequin.any.
 
-In the final part of the ModelSetup.any file all the markers are created using class templates. You can see in the code above that the Marker with a given name is here assigned to a body segment, e.g. RTHI is assigned to the right thigh segment. The RTHI marker is optimized in X, Y and Z direction (Opt_=îOnî). The target marker is placed on the right thigh with an offset of sRelOpt = {x,y,z}. It is most likely that you place the markers in your Gait Lab different into the segments, therefore you might have to adjust the marker's sRelOpt value. This sRelOpt value is in meter and represents the offset of the marker on the segment. The default used values are very close to most other marker protocols, so there is usually no need to change a lot. There is also a weight function in the code that weighs the optimization of this marker. You may be able to increase these weight values for a certain marker if that marker does not have serious soft tissue artifact(STA). Think before you make changes to the existing model if your changes make really sense! You cannot optimize too many marker directions and segment lengths, otherwise the model will not find a solution and will fail in the study. You can add easily new markers by adding a new marker to this section.
+In the final part of the ModelSetup.any file all the markers are created using class templates. You can see in the code above that the Marker with a given name is here assigned to a body segment, e.g. RTHI is assigned to the right thigh segment. The RTHI marker is optimized in X, Y and Z direction (Opt_=‚ÄùOn‚Äù). The target marker is placed on the right thigh with an offset of sRelOpt = {x,y,z}. It is most likely that you place the markers in your Gait Lab different into the segments, therefore you might have to adjust the marker's sRelOpt value. This sRelOpt value is in meter and represents the offset of the marker on the segment. The default used values are very close to most other marker protocols, so there is usually no need to change a lot. There is also a weight function in the code that weighs the optimization of this marker. You may be able to increase these weight values for a certain marker if that marker does not have serious soft tissue artifact(STA). Think before you make changes to the existing model if your changes make really sense! You cannot optimize too many marker directions and segment lengths, otherwise the model will not find a solution and will fail in the study. You can add easily new markers by adding a new marker to this section.
 
 Now close the files and save the changes when being asked.
 
-## Letís open the TrialSpecific.any file and have a look at it:
+## Let‚Äôs open the TrialSpecific.any file and have a look at it:
 
 In this file you have to change the name of your C3D file:
 ```
@@ -290,7 +291,7 @@ As mentioned above, it will make the optimization easier if you have anthropomet
     };
 ```
 
-In the following sequence, you can see what values are optimized in the parameters optimization study. The segment lengths are optimized when you see an ìOnî after the segment name. Sometimes, it helps if you exclude certain parameters here. If the Model is setup to optimize too many parameters (and markers / see below), there is a possibility that the model will not find a solution for the optimization process and it will fail. For instance, if you donít use any markers on the trunk segment, then ëTrunkHeightOnOffí value should be set as ëOffí.
+In the following sequence, you can see what values are optimized in the parameters optimization study. The segment lengths are optimized when you see an ‚ÄúOn‚Äù after the segment name. Sometimes, it helps if you exclude certain parameters here. If the Model is setup to optimize too many parameters (and markers / see below), there is a possibility that the model will not find a solution for the optimization process and it will fail. For instance, if you don‚Äôt use any markers on the trunk segment, then ‚ÄòTrunkHeightOnOff‚Äô value should be set as ‚ÄòOff‚Äô.
 
 ```
       OptimizeAnthropometricsOnOff OptimizeOnOff (
@@ -334,7 +335,7 @@ The model needs an initial guess of the starting position. You can change starti
  };
 ```
 
-Please close and save the file and letís go back to the main file. The third file that needs to be adjusted is the environment file:
+Please close and save the file and let‚Äôs go back to the main file. The third file that needs to be adjusted is the environment file:
 
 There are several extra drivers defined for the case that not sufficient kinematic information has been recorded. For example if there are no markers on the upper body, you can switch on trunk drivers to drive the upper body with sepcial drivers and not with motion capture.
 
@@ -352,7 +353,7 @@ Following error may occur during loading:
     Model loading skipped
 ```
 
-This error message means that you donít have this particular marker in your C3D file. It might be a typo after typing in a new marker, or you really donít have that marker and you need to out-comment it in the Marker.any file.
+This error message means that you don‚Äôt have this particular marker in your C3D file. It might be a typo after typing in a new marker, or you really don‚Äôt have that marker and you need to out-comment it in the Marker.any file.
 
 ```
     //  CreateMarkerTD RTHI ( 
@@ -380,7 +381,7 @@ Following error may occur during loading:
     Model loading skipped
 ```
 
-This error message means that you donít have a calibration matrix in your C3D file and you need to outcomment it in your environment file:
+This error message means that you don‚Äôt have a calibration matrix in your C3D file and you need to outcomment it in your environment file:
 
 ```
     ={
@@ -405,13 +406,13 @@ Following warning may occur during loading and then following error message duri
     Study  :  Model is kinematically indeterminate :  Position analysis failed
 ```
 
-This means you donít have enough drivers for your model. It might be that you donít have markers on you upper body. In that case you need to introduce drivers that fix your upper body model separately. There are more explanations on the Wiki or the Forum at www.anyscript.org.
+This means you don‚Äôt have enough drivers for your model. It might be that you don‚Äôt have markers on you upper body. In that case you need to introduce drivers that fix your upper body model separately. There are more explanations on the Wiki or the Forum at www.anyscript.org.
 
 ## Kinematic analysis fails
 
 Even when there is the right number of markers and drivers in the model it can happen that the kinematic analysis fails during the optimization process. If it fails at step 0 then it is usually due a bad guess on the initial position, that means the position of the body at load time is too far from the markers. This is solved by changing the initial position in TrialSpecificData.any.
 
-The kinematic can also fail later during the motion. That can be due to a marker dropping, and thus distorting the motion of a limb. Solutions include lowering the constant weight of the marker, using a custom weight function that will be zero when the marker drops or simply deleting the marker (if there are enough remaining to drive the model). The failing can also come from a bad initial guess of the segment length. For example a too short limb may be stretched by the markerís motion and may lead to a kinematic error in the joints. To cure this you can make the corresponding segments a bit longer in the TrialSpecificData.any file.
+The kinematic can also fail later during the motion. That can be due to a marker dropping, and thus distorting the motion of a limb. Solutions include lowering the constant weight of the marker, using a custom weight function that will be zero when the marker drops or simply deleting the marker (if there are enough remaining to drive the model). The failing can also come from a bad initial guess of the segment length. For example a too short limb may be stretched by the marker‚Äôs motion and may lead to a kinematic error in the joints. To cure this you can make the corresponding segments a bit longer in the TrialSpecificData.any file.
 
 ## What is the correct force plate type from the C3D files?
 

@@ -2,7 +2,7 @@
 
 ![relax](https://cloud.githubusercontent.com/assets/1038978/21137017/632f0b18-c128-11e6-90e0-02086dba6719.png)
 
-+ [General use of AnyBody](github.com/AnyBody/support/wiki#general-use-of-anybody)
++ [General use of AnyBody](https://github.com/AnyBody/support/wiki#general-use-of-anybody)
 + [AMS Tips and Tricks](github.com/AnyBody/support/wiki#ams-tips-and-tricks)
 + [AMS advanced features](github.com/AnyBody/support/wiki#ams-advanced-features)
 + [Model and Validation](github.com/AnyBody/support/wiki#model-and-validation)

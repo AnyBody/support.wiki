@@ -43,7 +43,6 @@ More Tips & Tricks can be found on the [AnyBody YouTube channel](http://www.yout
 * [[Loading AMMR 1.5 models in AMS 6.0]]
 * [[How to make a KneeBend Model from a template]]
 * [[How to use the AnyBody-GlasgowMaastricht foot model (Foot-GM)]]
-* [[Musculoskeletal joint shoulder model tutorial]]
 
 
 ## Webcast Examples:
@@ -72,6 +71,11 @@ More Tips & Tricks can be found on the [AnyBody YouTube channel](http://www.yout
 
 ## Error Messages
 * [[General]]
+
+## Third party models
+### Laboratoire de recherche en Imagerie et Orthopedie (LIO, Montreal (QC), Canada)
+* [LIOAnyShoulderModel: Modeling non-conforming shoulder joints](https://github.com/AnyBody/LIOAnyShoulder)
+
 
 
 ## Resources:

@@ -74,7 +74,7 @@ More Tips & Tricks can be found on the [AnyBody YouTube channel](http://www.yout
 
 ## Third party models
 ### Laboratoire de recherche en Imagerie et Orthopedie (LIO)
-* [LIOAnyShoulderModel: Modeling non-conforming shoulder joints](https://github.com/AnyBody/LIOAnyShoulder)
+* [LIOAnyEpaule: Modeling non-conforming shoulder joints](https://github.com/AnyBody/LIOAnyEpaule)
 
 
 

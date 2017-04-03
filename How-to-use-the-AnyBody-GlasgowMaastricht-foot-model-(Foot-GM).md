@@ -48,7 +48,8 @@ Please use Python (64bit) if you use AMS (64 bit) and similarly for 32bit, if th
 
 If you are using Anaconda for Python then please use this Python environment file to ensure you have the right version of Python and releated packages installed.
 [FootModelPython_spec-file.any](https://github.com/AnyBody/support/blob/master/Wiki_Files/Python_Hook/FootModelPython_spec-file.txt)
-To create the environment please write in prompt: 
+
+To create and use the environment please follow these two steps: 
 1. conda create --name py27_foot --file FootModelPython_spec_file.txt
 2. in the top of your AnyBody main file please write : #path ANYBODY_PATH_PYTHONHOME "TYPE_IN_YOUR_PATH_TO_ANACONDA\Continuum\Anaconda2\envs\py27_foot"
 

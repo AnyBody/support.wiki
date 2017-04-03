@@ -50,7 +50,8 @@ If you are using Anaconda for Python then please use this Python environment fil
 [FootModelPython_spec-file.any](https://github.com/AnyBody/support/blob/master/Wiki_Files/Python_Hook/FootModelPython_spec-file.txt)
 
 To create and use the environment please follow these two steps: 
-1. conda create --name py27_foot --file FootModelPython_spec_file.txt
-2. in the top of your AnyBody main file please write : #path ANYBODY_PATH_PYTHONHOME "TYPE_IN_YOUR_PATH_TO_ANACONDA\Continuum\Anaconda2\envs\py27_foot"
+1. Open a prompt
+2. write: conda create --name py27_foot --file FootModelPython_spec_file.txt
+3. in the top of your AnyBody main file please write : #path ANYBODY_PATH_PYTHONHOME "TYPE_IN_YOUR_PATH_TO_ANACONDA\Continuum\Anaconda2\envs\py27_foot"
 
 

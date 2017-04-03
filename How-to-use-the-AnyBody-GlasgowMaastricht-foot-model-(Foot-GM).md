@@ -48,3 +48,4 @@ Please use Python (64bit) if you use AMS (64 bit) and similarly for 32bit, if th
 
 Please use this Python environment file to ensure you have the right version of Python and releated packages installed.
 [FootModelPython_spec-file.any](https://github.com/AnyBody/support/blob/master/Wiki_Files/Python_Hook/FootModelPython_spec-file.txt)
+

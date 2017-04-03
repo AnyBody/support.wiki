@@ -46,6 +46,10 @@ You can import a surface scan in meshlab and identify the points in there with t
 
 Please use Python (64bit) if you use AMS (64 bit) and similarly for 32bit, if the versions does not match each other it may result in model load errors we recommend using Anaconda.
 
-Please use this Python environment file to ensure you have the right version of Python and releated packages installed.
+If you are using Anaconda for Python then please use this Python environment file to ensure you have the right version of Python and releated packages installed.
 [FootModelPython_spec-file.any](https://github.com/AnyBody/support/blob/master/Wiki_Files/Python_Hook/FootModelPython_spec-file.txt)
+To create the environment please write in prompt: conda create --name py27_foot --file FootModelPython_spec_file.txt
+
+Secondly in the top of your AnyBody main file please write : #path ANYBODY_PATH_PYTHONHOME "TYPE_IN_YOUR_PATH_TO_ANACONDA\Continuum\Anaconda2\envs\py27_foot"
+
 

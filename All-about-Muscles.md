@@ -16,7 +16,7 @@ Muscle activity can be compared to EMG (and has been done in several occasions) 
 
 https://github.com/AnyBody/support/wiki/Validation-examples
 
-http://wiki.anyscript.org/index.php/...%26_Validation
+
 
 ## Does Overload Muscle Configuration causes error in the analysis?
 

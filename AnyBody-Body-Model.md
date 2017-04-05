@@ -33,7 +33,7 @@ The Body parts does not contain any motion drivers for the body parts. These are
 
 This model contains data from two different persons. Most of the data that has been used in this model comes from the Dutch Shoulder Group and can be found on the following [webpage](http://homepage.tudelft.nl/g6u61/repository/shoulder/overview.htm). The model is built using data from subject 2 from the VU study and subject 2 from the MAYO study. The files, which contains the name "forearm", are built on data from the MAYO study.
 
-A shoulder rhythm is available in the repository it can be swicthed on and off, for full details on its implementation please see this report [Shoulder Rhythm Report](support/Wiki_Files/AnyBody_Body_Model/ShoulderRhythmReport.pdf).
+A shoulder rhythm is available in the repository it can be swicthed on and off, for full details on its implementation please see this report [Shoulder Rhythm Report](https://github.com/AnyBody/support/blob/master/Wiki_Files/AnyBody_Body_Model/ShoulderRhythmReport.pdf).
 
 ![image](https://cloud.githubusercontent.com/assets/22542671/20754108/a493e3ea-b709-11e6-8455-9caa582333d2.png)
 
@@ -117,7 +117,7 @@ Some important facts about this model
 
 The model contains a preliminary model of the Intra Abdominal pressure (IAP). In short the IAP is modelled as constant volume, which, when squeezed from the side by the transversus muscles extends the spine by pushing on the rib thorax and the pelvic floor. From the mathematical point-ofview,this lets the abdominal muscles function as spine extensors, and they become part of the whole recruitment problem. The limit of the IAP was set to 26600 Pa, which was based on measurements on well-trained subjects (Essendrop, M., 2003. Significance of intra-abdominal pressure in work related trunk-loading. Ph.D. Thesis, National Institute of Occupational Health, Denmark.) and using geometric/anatomic estimates of pressure surface area and area centroids, which in turn determines the effective moment arm of the pressure.
 
-For more details please see this presentation [Abdominal pressure Presentation](support/Wiki_Files/AnyBody_Body_Model/AbdominalPressureModel.pdf).
+For more details please see this presentation [Abdominal pressure Presentation](https://github.com/AnyBody/support/blob/master/Wiki_Files/AnyBody_Body_Model/AbdominalPressureModel.pdf).
 
 **The following files are important:**
 
@@ -135,7 +135,7 @@ For more details please see this presentation [Abdominal pressure Presentation](
 + Webcast [Implementation of facet joints in a lumbar spine model (Mark de Zee, 25. September, 2008)](http://www.anybodytech.com/redir.html?forward=webcast#Implementation%20of%20facet%20joints%20in%20a%20lumbar%20spine%20model%0A) This work presents a new methodology for implementation of facet joints in the lumbar spine model developed by De Zee et al. (2007: J Biomech. 40, 1219-1227). It enables the facet joint forces to become part of a redundant system of equilibrium equations for the entire system including the muscles. This redundant system is subsequently solved uniquely thereby making it possible to analyze the effect of whole body movements and loads on facet joint loading for the whole lumbar spine together with its muscles
 + Webcast [A detailed rigid-body cervical spine model based on inverse dynamics (Dr. Mark de Zee, 18. September, 2007)](http://www.anybodytech.com/redir.html?forward=webcast#%0AA%20detailed%20rigid-body%20cervical%20spine%20model%20based%20on%20inverse%20dynamics%0A%20). This webcast presents a detailed model of the cervical spine, which recently has been presented at the ISB congress in Taipei. We will go through the model and its assumptions including the muscles and a preliminary validation. Moreover an application will be presented where we try to predict neuromuscular adaptation of experimentally induced neck pain using the cervical spine model. (The webcast is available for playback.)
 + Webcast [A generic detailed rigid-body lumbar spine model (Dr. Mark de Zee, 4. December, 2006)](http://www.anybodytech.com/redir.html?forward=webcast#A%20generic%20detailed%20rigid-body%20lumbar%20spine%20model%20) This webcast presents a detailed model of the lumbar spine, which recently has been published in the Journal of Biomechanics. We will go through the model and its assumptions including the muscles, intra-abdominal pressure and validation. With the presented model it will be possible to investigate a range of research questions, because the model is relatively easy to share and modify, available in the repository. (The webcast is available for playback.)
-+ PowerPoint presentation [Spine Rhythm Presentation (PDF with videos click to activate them)](support/Wiki_Files/AnyBody_Body_Model/Spinerhythm.pdf)
++ PowerPoint presentation [Spine Rhythm Presentation (PDF with videos click to activate them)](https://github.com/AnyBody/support/blob/master/Wiki_Files/AnyBody_Body_Model/Spinerhythm.pdf)
 
 ## You can read more about this lumbar spine model and some preliminary validation in the following article:
 

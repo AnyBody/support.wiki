@@ -34,7 +34,7 @@
     - [How does the system incorporate any forces imposed by a muscle interacting with a bone (i.e. wrapping)?](#how-does-the-system-incorporate-any-forces-imposed-by-a-muscle-interacting-with-a-bone-ie-wrapping)
     - [Can you get stress data for bones and color stress distribution like FEA software?](#can-you-get-stress-data-for-bones-and-color-stress-distribution-like-fea-software)
     - [Are the material properties of the muscles, tendons, and bones included in the software?](#are-the-material-properties-of-the-muscles-tendons-and-bones-included-in-the-software)
-    - [Why should I run a calibration when using the 3 elements muscle model? And how does it work?](#why-should-i-run-a-calibration-when-using-the--elements-muscle-model-and-how-does-it-work)
+    - [Why should I run a calibration when using the 3 elements muscle model? And how does it work?](##why-should-i-run-a-calibration-when-using-the-3-elements-muscle-model-and-how-does-it-work)
     - [What if a muscle model does not converge?](#what-if-a-muscle-model-does-not-converge)
 + [AnyBody Modeling system](#anybody-modeling-system)
     - [Does the AnyBody Modeling System allow plug-ins? For example, can the user specify his own muscle model or apply a new analysis?](#does-the-anybody-modeling-system-allow-plugins-for-example-can-the-user-specify-his-own-muscle-model-or-apply-a-new-analysis)

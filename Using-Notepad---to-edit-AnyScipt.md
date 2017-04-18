@@ -1,6 +1,6 @@
 The following file will enable Notepad++ to recognize AnyScript code and do syntax highlighting and folding:
 
-* [anyscript.xml](https://github.com/AnyBody/support/blob/master/Wiki_Files/Using_Notepad/anyscript.xml)
+* [AnyScript.xml](https://github.com/AnyBody/support/blob/master/Wiki_Files/Using_Notepad/AnyScript.xml)
 
 To load. Select the menu "Language"->"Define your language" and click import...
 

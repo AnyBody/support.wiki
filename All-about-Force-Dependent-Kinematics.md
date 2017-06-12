@@ -31,6 +31,7 @@ Please note that the gearing effectively alters the ForceTolerance
 ## If the model fails with a kinematic error
 
 + Ensure that the model handles reasonable driver values of your FDK DOF. When solving for the solution the solver will alter these driver values seeking to remove the reactions, so it will try out many combinations of driver values. This means that it is important that the kinematic model is robust to such alterations.
++ Use the Force recreate view or press CTRL + F12 while the model is running this forces the ModelView to update and it may provide some insight into which solution the solver is trying to find. 
 
 ## AnyForceSurfaceContact
 

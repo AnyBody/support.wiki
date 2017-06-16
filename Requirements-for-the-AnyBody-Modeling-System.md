@@ -42,7 +42,7 @@ The AnyBodyTM Modeling System requires that Microsoft Internet Explorer 9.0 or l
 
 
 ## SolidWorks:
-The SolidWorks2AnyBody translator add-in requires SolidWorks to be installed to work. SolidWorks2AnyBody is built for SolidWorks 2012. It may function on earlier or newer versions as well due to the generality of the SolidWorks API, but this is not supported.
+The AnyBody Exporter for SOLIDWORKS® translator add-in requires SolidWorks to be installed to work. AnyBody Exporter for SOLIDWORKS® is built for SolidWorks 2012. It may function on earlier or newer versions as well due to the generality of the SolidWorks API, but this is not supported.
 
 ## Python:
 The AnyBody Modeling System implements an interface for using Python functionality in models. To use this optional feature, you will need to have Python 2.6 or 2.7 installed. The 32 bit version of AnyBodyTM can interface with a 32 bit Python

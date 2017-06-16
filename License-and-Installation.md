@@ -35,7 +35,7 @@ AnyBodySetup.v1.v2.v3.v4x64:exe:
 
 (b) Custom installation allows you to select the installation directory and select components. Notice that the install wizard’s choice of directory prepares for coexistence with older and future versions.
 
-(c) In order to install optional Tool components of the AnyBodyTM package such as the SolidWorks2AnyBody add-in, you must either do a full installation or select the specific tools when selecting components for a custom installation.
+(c) In order to install optional Tool components of the AnyBodyTM package such as the AnyBody Exporter for SOLIDWORKS® add-in, you must either do a full installation or select the specific tools when selecting components for a custom installation.
 
 (d) During the final part of the installation, drivers for AnyBodyTM’s hardware dongles (HASP dongles) may be installed if relevant drivers are not found on your computer.
 

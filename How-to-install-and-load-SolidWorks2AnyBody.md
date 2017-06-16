@@ -1,31 +1,31 @@
 ## Installation and License
 
-SolidWorks2AnyBody is installed on your hard disk from the regular AnyBody™ installer.
+AnyBody Exporter for SOLIDWORKS® is installed on your hard disk from the regular AnyBody™ installer.
 
 In order to make sure that the add-in is installed, you must choose to either do a complete AnyBody™ installation,
-or you must specifically select to install the SolidWorks2AnyBody™ add-in from the Tools section when doing a custom installation.
+or you must specifically select to install the AnyBody Exporter for SOLIDWORKS® add-in from the Tools section when doing a custom installation.
 
 ![image](https://cloud.githubusercontent.com/assets/22542671/20789662/8f9b3432-b7b5-11e6-87a6-1fccf9b9eba3.png)
 
-SolidWorks2AnyBody requires a separate license, which is typically located in the same file as your AnyBody™ license.
+AnyBody Exporter for SOLIDWORKS® requires a separate license, which is typically located in the same file as your AnyBody™ license.
 
-Importing the license file into AnyBody™ through the license manager will place the file in the proper position for SolidWorks2AnyBody™ to find it.
+Importing the license file into AnyBody™ through the license manager will place the file in the proper position for AnyBody Exporter for SOLIDWORKS® to find it.
 
 # Getting Started
 
 ## Loading the plug-in
 
-SolidWorks2AnyBody is delivered in the form of a DLL (Dynamic Link Library), which can be loaded as an add-in from SolidWorks by doing the following steps.
+AnyBody Exporter for SOLIDWORKS® is delivered in the form of a DLL (Dynamic Link Library), which can be loaded as an add-in from SolidWorks by doing the following steps.
 
 1. Start SolidWorks with administrator privileges (by using the "run as administrator" option in Windows).
 2. Choose the menu ‘File’->’Open’.
-3. In the file dialog, select ‘Add-Ins (*.dll)’ file extension type and choose the SolidWorks2AnyBody™ DLL file.
+3. In the file dialog, select ‘Add-Ins (*.dll)’ file extension type and choose the AnyBody Exporter for SOLIDWORKS® DLL file.
 
 ![image](https://cloud.githubusercontent.com/assets/22542671/20789704/bc8c0c64-b7b5-11e6-862d-01b37ce5fe13.png)
 
-The SolidWorks2AnyBody™ DLL can be found in the AnyBody™ installation, typically in the folder ‘C:\Program Files (x86)\AnyBody Technology\AnyBody.X.X\Tools\SolidWorks2AnyBody’, where X.X indicates the AnyBody™ version number.
+The AnyBody Exporter for SOLIDWORKS® DLL can be found in the AnyBody™ installation, typically in the folder ‘C:\Program Files (x86)\AnyBody Technology\AnyBody.X.X\Tools\AnyBody Exporter for SOLIDWORKS®’, where X.X indicates the AnyBody™ version number.
 
-After you have loaded the SolidWorks2AnyBody™ module successfully, you can see that SolidWorks2AnyBody™ module appears in SolidWorks’ menu bar.
+After you have loaded the AnyBody Exporter for SOLIDWORKS® module successfully, you can see that AnyBody Exporter for SOLIDWORKS® module appears in SolidWorks’ menu bar.
 
 ![image](https://cloud.githubusercontent.com/assets/22542671/20789719/d01313fe-b7b5-11e6-8440-4d9ecd611c04.png)
 
@@ -37,7 +37,7 @@ We imagine that an assembly of an exercise machine has been created in SolidWork
 
 ![image](https://cloud.githubusercontent.com/assets/22542671/20789745/e3940fc8-b7b5-11e6-8622-a993daf9af62.png)
 
-1) In the SolidWorks2AnyBody™ pull-down menu, choose the ‘Export to AnyScript’ operation.
+1) In the AnyBody Exporter for SOLIDWORKS® pull-down menu, choose the ‘Export to AnyScript’ operation.
 
 ![image](https://cloud.githubusercontent.com/assets/22542671/20789755/f174419e-b7b5-11e6-814b-881a8996510c.png)
 

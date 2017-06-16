@@ -58,7 +58,7 @@ More Tips & Tricks can be found on the [AnyBody YouTube channel](http://www.yout
 
 
 ## AnyBody/ AnyBody interfaces/ other tools:
-* [[How to install and load SolidWorks2AnyBody]]
+* [[How to install and load AnyBody Exporter for SOLIDWORKS®]]
 * [[Using Notepad++ to edit AnyScipt]]
 * [[All about Finite Element interface]]
 * [[All about including a Python Hook]]

@@ -29,7 +29,7 @@ More Tips & Tricks can be found on the [AnyBody YouTube channel](http://www.yout
 * [[Running several files as batch]]
 * [[Saving output files with index in name in parameter studies]]
 * [[How to add a rotating camera to record a model]]
-* [Add ground reaction force prediction to a model](https://github.com/AnyBody/GRF-prediction/blob/master/README.md)
+* [Add ground reaction force prediction to a model](https://github.com/AnyBody/GRF-prediction)
 * [[Caching the result of muscle calibration]]
 
 

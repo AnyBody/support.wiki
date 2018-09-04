@@ -45,7 +45,7 @@ More Tips & Tricks can be found on the [AnyBody YouTube channel](http://www.yout
 * [[Loading AMMR 1.5 models in AMS 6.0]]
 * [[How to make a KneeBend Model from a template]]
 * [[How to use the AnyBody-GlasgowMaastricht foot model (Foot-GM)]]
-
+* [[GRF-prediction trouble shooting]]
 
 ## Webcast Examples:
 * [[Example from the exoskeleton webcast]]

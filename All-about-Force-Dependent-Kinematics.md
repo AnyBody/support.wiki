@@ -26,18 +26,24 @@ It can have a major impact on your model, which DOF you choose to be controlled 
 
 Note that when the solver is running it may change the FDK DOF as much as the MaxNewtonStep allows, and the MaxNewtonStep do not make a difference if the measure is linear or rotational, this is why i can be important to make a gearing so that influence of a change in a linear DOF is comparable with a similar change of a rotational DOF, doing this can significantly improve the convergence of the model.
 
-`AnyKinRotational rot ={  
+See example below, if the gearing needs to be larger or smaller than one depends on the problem
+
+```
+//Modify this to be your own rotational measure
+AnyKinRotational rot ={  
      Type=RotAxesAngles;
      AnyRefFrame &ref1=.Global;
      AnyRefFrame  &ref2=.dummy;
-};`
-    
-`AnyKinMeasureLinComb RotGearing ={
+};
+//These lines makes a gearing on the rotational measure above
+//modify the Gearing to fit your problem and be aware of that ForceTol is now indirectly changed for this measure     
+AnyKinMeasureLinComb RotGearing ={
       AnyKinRotational &ref=.rot ;
       AnyVar Gearing=2;
       Coef ={{Gearing,0,0},{0,Gearing,0},{0,0,Gearing}};
       OutDim =3;
-};`
+};
+```
 
 
 

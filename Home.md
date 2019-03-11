@@ -54,7 +54,7 @@ More Tips & Tricks can be found on the [AnyBody YouTube channel](http://www.yout
 * [[Example from the Musculoskeletal Modelling from Scratch webcast]]
 
 
-## AnyGait:
+## AnyGait (Deprecated):
 * [[General Remarks]]
 * [[Changing AnyGait]]
 

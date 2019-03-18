@@ -68,7 +68,7 @@ More Tips & Tricks can be found on the [AnyBody YouTube channel](http://www.yout
 
 
 ## Using AnyBody from external programs:
-* [How to use AnyBody from Python](http://nbviewer.jupyter.org/github/AnyBody-Research-Group/AnyPyTools/blob/master/docs/Tutorial/00_AnyPyTools_tutorial.ipynb)
+* [How to use AnyBody from Python](https://anybody-research-group.github.io/anypytools-docs/)
 
 
 ## Error Messages

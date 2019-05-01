@@ -27,7 +27,6 @@ More Tips & Tricks can be found on the [AnyBody YouTube channel](http://www.yout
 ## AMS advanced features:
 * [[All about Force Dependent Kinematics]]
 * [[All about FrictionContactMuscles]]
-* [[All about Surface Contact Modeling]]
 * [[Running several files as batch]]
 * [[Saving output files with index in name in parameter studies]]
 * [[How to add a rotating camera to record a model]]

@@ -16,6 +16,12 @@
 + There is a practical limit to how low the ForceTol can be, essentially the stiffer structures appearing around the FDK DOF the higher this tolerance needs to be because the kinematic tolerance cannot be infinitely small. The ForceTol cannot be smaller than the force difference arising from moving the FDK DOF with the magnitude of the kinematic tolerance.
 + If the model fails at the first time step consider to alter the initial position of the DOF you have as FDK, so that the initial position is closer to where you expect the solution to end. Example: you have a revolute knee joint which should be FDK on one or several of the linear DOF. In the revolute joint you cannot alter the driver positions these will be zero always. So instead replace the joint with an AnyKinLinear and AnyKinRotational driven by an AnyKinEqSimpleDriver, in this way you can alter the DriverPos value to non-zero values that can be closer to the solution. If the model contains surface surface contact it can be a good idea to ensure a small amount of initial contact.
 
+
+## What is a reasonable Value for the ForceTol? 
+
+It depends on the model. The ForceTol defines the maximal residual force in the degree FDK degree of freedom. So if the difference in the force in the range of the force tolerance results in a very small change in the kinematics, this value might be ok. For contact simulations, we are often quite happy using a tolerance of around 1N or even larger (10N).
+
+
 ## MaxNewtonStep
 
 This setting decided how far the FDK solver may go in one step. If the model has linear DOF a values of 1 means it can go 1 meter, this can create problems for the surface contact which may fall into a wrong solution for such big steps. So try to limit this value to something you think the surface contact can handle without that it penetrates too deep, so for example 0.001, if the value becomes to small it may slow down the analysis, so this is a tradeoff between speed and stability.
@@ -68,11 +74,30 @@ If you are using AnyForceSurfaceContact contact make sure that the contact force
 + A segment with the second surface defined
 + A prismatic joint between the segment and fixed reference frame
 + A driver enforcing the prismatic joint to make the two surfaces start by having no contact continuing until there is a deep penetration.
-+ Then in the AnyForceSurfaceContact read out the result force and ensure that the force is not declining too rapidly after having reached peak force. This is important because the FDK solver may try out penetrations which are deep and it may cause the solution to get stuck on the “wrong” side of the surface. A simple solution can be to add extra surfaces below the real surface and create contact between these. They will act as a safety net, but should never be in contact when the solution has been found.
++ Then in the AnyForceSurfaceContact read out the result force and ensure that the force is not declining too rapidly after having reached peak force. This is important because the FDK solver may try out penetrations which are deep and it may cause the solution to get stuck on the “wrong” side of the surface. A simple solution can be to add extra surfaces below the real surface and create contact between these. They will act as a safety net, but should never be in contact when the solution has been found. After running a kinematic analysis also inspect the forces arising in the AnyForceSurfaceContact object for smoothness, if the curves appears jagged, the FDK solver will converge slowly or get stucked. In the same model also add a AnyDrawForceSurface so see the contact forces, this may reveal the problematic areas of the surface.
+
+
+## AnyForceSurfaceContact: Does it matter which is the master and which the slave surface? And when should I use a Single Sided calculation?
+
+If you don’t use single sided contact, it should not make a difference which surface is master and which is slave. If the single sided calculation is switched on, only the surface of the slave is used to calculate the distance of the vertices of the master surface. So if one surface is smoother (in terms of surface normals) this should be chosen as slave surface.
+## What is a good value for the Pressure Module in the definition of ForceSurfaceContact between a PE insert and a Cobalt-Chrome Implant?
+
+The PressureModule in the contact model is a value in N/m^3The contact model is implemented very close to the model mentioned in the paper of Bei and Fregly: Multibody dynamic simulation of knee contact mechanics. Here, a pressure is calculated using material properties as a function of a maximal penetration h. You can use the same theory for the calculation of the Pressure Module. As far as I remember the Abaqus contact model, this is closely related to the pressure overclosure. We often use values in the range around 1e11, reducing this if the solver fails to solve and checking the penetration. There is also a discussion on the forum about this topic. In particular for the knee, we 4e9 has been used.
+
 
 ## Introduce FDK stepwise
 
 + When introducing FDK DOF to the model do this stepwise, one DOF at the time, and for each step ensure it runs as expected and that the solution is stable before introducing additional DOF with FDK
+
+
+## My solution converges very slowly why?
+
+The convergence of the Newton algorithm depends a lot on the initial guess and the smoothness of the problem. Typically non-smoothness can arise from the surface contact.
+
+
+## Does the initial guess on the position of the FDK DOF make a difference
+
+Yes the position makes a difference for the first frame. For the initial guess of the driver value of a FDK DOF, it is important that the initial guess of the driver is chosen carefully so that the surface penetration is not too big initially. 
 
 ## More info
 

@@ -25,6 +25,6 @@ If you don’t use single sided contact, it should not make a difference which s
 Yes it may matter, so it is best to avoid having the backside present in a thin shaped surface. The explanation is that when the FDK solver search for the solution it may push the surfaces together so much that contact will appear on the backside of the surface, which is not intended. This means the contact detection can get "stuck" in the wrong solution, this is avoided by removing the backside. Visually this can be checked by looking at the contact forces using the AnyDrawForceSurface object. The problem may to some extend also be reduced by using a lower MaxNewtonStep value, since it may prevent the solver from trying to do a unreasonable deep penetration, that would make contact on the back side, but this is however not a 100% secure method.
 
 
-##Is there a simple way to test my surfaces for smoothness before running a FDK solution. 
+## Is there a simple way to test my surfaces for smoothness before running a FDK solution. 
 
 Yes simply make a simple model having one surface placed on a AnyFixedRefFrame and the second surface on an AnySeg. Then create a AnyPrismaticJoint on the segment and drive the surfaces into contact. After running a kinematic analysis inspect the forces arising in the AnyForceSurfaceContact object for smoothness, if the curves appears jagged, the FDK solver will converge slowly or get stucked. In the same model also add a AnyDrawForceSurface so see the contact forces, this may reveal the problematic areas of the surface.

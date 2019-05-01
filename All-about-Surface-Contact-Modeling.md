@@ -9,7 +9,7 @@ The PressureModule in the contact model is a value in N/m^3The contact model is 
 The InverseDynamics.ForceDepKin.MaxNewtonStep should be related to dimensions of the model, it can be tempting to increase the value from the default one, since it may speed up the solution, but the drawback can be that the solver may not find a solution, so if you want to increase it be careful and watch out for lost numeric stability and contact detection in unintended locations see section on thin surfaces below.
 For the ForceTol: it depends on the model. The ForceTol defines the maximal residual force in the degree FDK degree of freedom. So if the difference in the force in the range of the force tolerance results in a very small change in the kinematics, this value might be ok. For contact simulations, we are often quite happy using a tolerance of around 1N or even larger (10N).
 
-##My solution converges very slowly why?
+## My solution converges very slowly why?
 The convergence of the Newton algorithm depends a lot on the initial guess and the smoothness of the problem. Typically non-smoothness can arise from the surface contact.
 
 ## Does the initial guess on the position of the FDK DOF make a difference

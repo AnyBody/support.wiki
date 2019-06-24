@@ -289,36 +289,74 @@ As mentioned above, it will make the optimization easier if you have anthropomet
 
 };
 ```
-
+Now open the TrialSpecific file:
+ 
 The model needs an initial guess of the starting position. You can change starting positions (angles) in the different joints, but you can also change the initial position of the Pelvis wrt global, so you might need to change PelvisRotZ & X from 0 to 90 degrees:
 
 ```
- AnyFolder InitialPositionOfBody ={
-   
-   AnyVar PelvisRotZ = 0;
-   AnyVar PelvisRotY = 0;
-   AnyVar PelvisRotX = 0;
-   
-   AnyFolder Right={
-     AnyVar HipFlexion = 20.31705;
-     AnyVar HipAbduction = 5.707386;
-     AnyVar HipExternalRotation = -3.079478;
-     AnyVar KneeFlexion = 6.493074;
-     AnyVar AnklePlantarFlexion = 41.576023-30;
-     AnyVar SubTalarEversion = 0.229261;
-   };
-   AnyFolder Left ={
-     AnyVar HipFlexion = -20.1819;
-     AnyVar HipAbduction = -3.050171;
-     AnyVar HipExternalRotation = 0*-16.907892;
-     AnyVar KneeFlexion = 7.764009;
-     AnyVar AnklePlantarFlexion = 48.790382-30;
-     AnyVar SubTalarEversion =0.20658;
-   };
- };
+   Main.HumanModel.Mannequin.Posture = {
+  //^ The following settings define the initial posture of the
+  //^ model (e.g. at load time)
+    
+  // This can be ommitted if AutoPelvisPos above is used. 
+   // PelvisPosX = -0.08;
+   // PelvisPosY = 0.89;
+   // PelvisPosZ = -0.33;
+   //  
+   // PelvisRotX = 0.0;
+   // PelvisRotY = 0.0;
+   // PelvisRotZ = 0.0;
+       
+    
+    
+    PelvisThoraxExtension = 0;
+    PelvisThoraxLateralBending = 0;
+    PelvisThoraxRotation = 0;
+
+    NeckExtension = 0;
+    NeckLateralBending = 0;
+    NeckRotation = 0;
+  
+    Right = {
+
+      HipFlexion = 20;
+      HipAbduction = 4;
+      HipExternalRotation = -15;
+      KneeFlexion = 8;
+      AnklePlantarFlexion = -10;
+      SubTalarEversion = 0;
+ 
+      GlenohumeralFlexion = 0;
+      GlenohumeralAbduction = 0;
+      GlenohumeralExternalRotation = 0;
+      ElbowFlexion = 0;
+      ElbowPronation = 0;
+      WristFlexion = 0;
+      WristAbduction = 0;
+    
+  };
+    Left = {
+    
+      HipFlexion = -23;
+      HipAbduction = 0.6660672;
+      HipExternalRotation = 0;
+      KneeFlexion = 14;
+      AnklePlantarFlexion = -15;
+      SubTalarEversion = 0;
+    
+      GlenohumeralFlexion = 0;
+      GlenohumeralAbduction = 0;
+      GlenohumeralExternalRotation = 0;
+      ElbowFlexion = 0;
+      ElbowPronation = 0;
+      WristFlexion = 0;
+      WristAbduction = 0;
+    
+  };
+
 ```
 
-Please close and save the file and let’s go back to the main file. The third file that needs to be adjusted is the environment file:
+Please close and save the file and let’s go back to the main file. Here you can click the LabSpecific.any file which links to the ExtraDrivers.any file:
 
 There are several extra drivers defined for the case that not sufficient kinematic information has been recorded. For example if there are no markers on the upper body, you can switch on trunk drivers to drive the upper body with sepcial drivers and not with motion capture.
 
@@ -339,16 +377,14 @@ Following error may occur during loading:
 This error message means that you don’t have this particular marker in your C3D file. It might be a typo after typing in a new marker, or you really don’t have that marker and you need to out-comment it in the Marker.any file.
 
 ```
-    //  CreateMarkerTD RTHI ( 
-    //  MarkerName=PrefixDef(RTHI),
-    //  MarkerPlacement =Right.Leg.Seg.Thigh, 
-    //  OptX="On",OptY="On",OptZ="On",
-    //  WeightX=1.0,WeightY=1.0,WeightZ=1.0,
-    //  
-    //  Model1=MotionAndParameterOptimizationModel, Model2= InverseDynamicModel
-    //  )= {
-    //    sRelOpt = {-0.03102465, -0.2669603, 0.1139464};
-    //  };
+ //  CreateMarkerDriver RTHI ( 
+//MarkerName=  RTHI,
+//OptX=ON,OptY=ON,OptZ=ON,
+//MarkerPlacement =Right.Leg.Seg.Thigh,
+//UseC3DWeightResiduals=ON
+//)= {
+//  sRelOpt = {0.00, -0.15, 0.1};
+//};
 ```
 
 Please be aware that removing markers means that you should add new markers or you might get a model that has not enough constraints to run.
@@ -395,7 +431,7 @@ This means you don’t have enough drivers for your model. It might be that you 
 
 Even when there is the right number of markers and drivers in the model it can happen that the kinematic analysis fails during the optimization process. If it fails at step 0 then it is usually due a bad guess on the initial position, that means the position of the body at load time is too far from the markers. This is solved by changing the initial position in TrialSpecificData.any.
 
-The kinematic can also fail later during the motion. That can be due to a marker dropping, and thus distorting the motion of a limb. Solutions include lowering the constant weight of the marker, using a custom weight function that will be zero when the marker drops or simply deleting the marker (if there are enough remaining to drive the model). The failing can also come from a bad initial guess of the segment length. For example a too short limb may be stretched by the marker’s motion and may lead to a kinematic error in the joints. To cure this you can make the corresponding segments a bit longer in the TrialSpecificData.any file.
+The kinematic can also fail later during the motion. That can be due to a marker dropping, and thus distorting the motion of a limb. Solutions include enabling the  UseC3DWeightResidual to be ON. The failing can also come from a bad initial guess of the segment length. For example a too short limb may be stretched by the marker’s motion and may lead to a kinematic error in the joints. To cure this you can make the corresponding segments a bit longer in the TrialSpecificData.any file.
 
 ## What is the correct force plate type from the C3D files?
 
@@ -413,21 +449,6 @@ When we see this value in the MoCap model, the values are as follows:
 
 So it means that in the C3D file there are three force plates of which type is 4.
 
-## What's the difference between the ForcePlateType4AutoDetection and ForcePlateType4 files?
-
-The ForcePlateType4AutoDetection file is generally used to detect which foot(left or right) is in contact with the specific force plate.
-
-So most of the gait cases, because heel strike and toe off occur between a foot and a force plate, the contact condition is not constant.
-
-For this case, the ForcePlateType4AutoDetection is useful.
-
-And you should use this ForcePlateType4AutoDetection file only for left & right legs unless you can modify this file by yourself.
-
-The usage of ForcePlateType4 file is for when you know which segment of human is in contact with the specific force plate continually.
-
-So there is no concept of 'detection' when you use this file.
-
-One of advantage of this ForcePlateType4 file is that you can use this file when pelvis segment is in contact with a force plate.
 
 ## How to run MotionAndParameterOptimizationModel process using MoCap model if there are some missing markers on the upper body?
 
@@ -439,35 +460,8 @@ But of course you should know that because you are missing some kinematic inform
 
 In general, VICON system uses 'Z' axis as its vertical direction of the lab coordinate system.
 
-Let's assume that you are using the VICON motion capture system and the AMTI force platforms(usually type2).
-
-In this case, you have to change several things in the model.
-
-1) First, you have to change the gravity direction of the 'AnyBodyStudy InverseDynamicStudy' class object.
+You just need to change the gravity direction of the 'AnyBodyStudy InverseDynamicStudy' class object.
 
 ```
    Gravity = {0, 0, -9.81};
-```
-
-2) Next, you have to modify 'EnvironmentAutoDetection.any' file as follows:
-
-```
-   ForcePlateType2AutoDetection Plate1 (
-   PlateName = Plate1,
-   Folder =Main.ModelSetup.C3DFileData,
-   Limb1=  .BodyModelRef.Right.Leg.Seg.Foot,
-   Limb2=  .BodyModelRef.Left.Leg.Seg.Foot,
-   No=0,
-   VerticalDirection ="Z",
-   HeightTolerance=0.07,
-   VelThreshold=2.2,
-   Fx=Main.ModelSetup.C3DFileData.Analog.DataFiltered.Fx1,
-   Fy=Main.ModelSetup.C3DFileData.Analog.DataFiltered.Fy1,
-   Fz=Main.ModelSetup.C3DFileData.Analog.DataFiltered.Fz1,
-   Mx=Main.ModelSetup.C3DFileData.Analog.DataFiltered.Mx1,
-   My=Main.ModelSetup.C3DFileData.Analog.DataFiltered.My1,
-   Mz=Main.ModelSetup.C3DFileData.Analog.DataFiltered.Mz1,
-   FootPresent=HumanModelPresent)
-   ={ 
-   };
 ```

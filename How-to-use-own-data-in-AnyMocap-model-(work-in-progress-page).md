@@ -78,7 +78,7 @@ Basic:
 
   Here are some examples how that might look like:
 
-AutoDetection, type 4, 2 plates, no calibration matrix, vertical direction Z
+AutoDetection, type 4, 2 plates
 
 ```
 ForcePlateAutoDetection Plate1(
@@ -98,116 +98,49 @@ ForcePlateAutoDetection Plate1(
   ) = { };
 ```
   
-Basic, type 3, 4 plates, no calibration matrix, sequence: touching plate A with right leg, then B with left foot, then C with right and D with left foot again:
-
-```
-    ForcePlateType3 PlateB (
-    PlateName = PlateB,
-    Folder =Main.ModelSetup.C3DFileData,
-    Limb = .HumanModelRef.Right.Leg.Seg.Foot,
-    No=0,
-    Fx_12=Main.ModelSetup.C3DFileData.Analog.DataFiltered.FPBFx1_43_2,
-    Fx_34=Main.ModelSetup.C3DFileData.Analog.DataFiltered.FPBFx3_43_4,
-    Fy_14=Main.ModelSetup.C3DFileData.Analog.DataFiltered.FPBFy1_43_4,
-    Fy_23=Main.ModelSetup.C3DFileData.Analog.DataFiltered.FPBFy2_43_3,
-    Fz_1=Main.ModelSetup.C3DFileData.Analog.DataFiltered.FPBFz1,
-    Fz_2=Main.ModelSetup.C3DFileData.Analog.DataFiltered.FPBFz2,
-    Fz_3=Main.ModelSetup.C3DFileData.Analog.DataFiltered.FPBFz3,
-    Fz_4=Main.ModelSetup.C3DFileData.Analog.DataFiltered.FPBFz4)
-    ={};
-    
-    ForcePlateType3 PlateA (
-    PlateName = PlateA,
-    Folder =Main.ModelSetup.C3DFileData,
-    Limb = .HumanModelRef.Left.Leg.Seg.Foot,
-    No=1,
-    Fx_12=Main.ModelSetup.C3DFileData.Analog.DataFiltered.FPAFx1_43_2,
-    Fx_34=Main.ModelSetup.C3DFileData.Analog.DataFiltered.FPAFx3_43_4,
-    Fy_14=Main.ModelSetup.C3DFileData.Analog.DataFiltered.FPAY1_43_4,
-    Fy_23=Main.ModelSetup.C3DFileData.Analog.DataFiltered.FPAY2_43_3,
-    Fz_1=Main.ModelSetup.C3DFileData.Analog.DataFiltered.FPAZ1,
-    Fz_2=Main.ModelSetup.C3DFileData.Analog.DataFiltered.FPAZ2,
-    Fz_3=Main.ModelSetup.C3DFileData.Analog.DataFiltered.FPAZ3,
-    Fz_4=Main.ModelSetup.C3DFileData.Analog.DataFiltered.FPAZ4)
-    ={};
-    
-    ForcePlateType3 PlateC (
-    PlateName = PlateC,
-    Folder =Main.ModelSetup.C3DFileData,
-    Limb = .HumanModelRef.Left.Leg.Seg.Foot,
-    No=2,
-    Fx_12=Main.ModelSetup.C3DFileData.Analog.DataFiltered.FPCFx1_43_2,
-    Fx_34=Main.ModelSetup.C3DFileData.Analog.DataFiltered.FPCFx3_43_4,
-    Fy_14=Main.ModelSetup.C3DFileData.Analog.DataFiltered.FPCY1_43_4,
-    Fy_23=Main.ModelSetup.C3DFileData.Analog.DataFiltered.FPCY2_43_3,
-    Fz_1=Main.ModelSetup.C3DFileData.Analog.DataFiltered.FPCZ1,
-    Fz_2=Main.ModelSetup.C3DFileData.Analog.DataFiltered.FPCZ2,
-    Fz_3=Main.ModelSetup.C3DFileData.Analog.DataFiltered.FPCZ3,
-    Fz_4=Main.ModelSetup.C3DFileData.Analog.DataFiltered.FPCZ4)
-    ={};
-    
-    ForcePlateType3 PlateD (
-    PlateName = PlateD,
-    Folder =Main.ModelSetup.C3DFileData,
-    Limb = .HumanModelRef.Right.Leg.Seg.Foot,
-    No=3,
-    Fx_12=Main.ModelSetup.C3DFileData.Analog.DataFiltered.FPDFx1_43_2,
-    Fx_34=Main.ModelSetup.C3DFileData.Analog.DataFiltered.FPDFx3_43_4,
-    Fy_14=Main.ModelSetup.C3DFileData.Analog.DataFiltered.FPDY1_43_4,
-    Fy_23=Main.ModelSetup.C3DFileData.Analog.DataFiltered.FPDY2_43_3,
-    Fz_1=Main.ModelSetup.C3DFileData.Analog.DataFiltered.FPDZ1,
-    Fz_2=Main.ModelSetup.C3DFileData.Analog.DataFiltered.FPDZ2,
-    Fz_3=Main.ModelSetup.C3DFileData.Analog.DataFiltered.FPDZ3,
-    Fz_4=Main.ModelSetup.C3DFileData.Analog.DataFiltered.FPDZ4)
-    ={};
-```
-
-  Please check also the name convention of your forces in the C3D file, this can be for example Fx1, Fy1, ... or only Fx, Fy, ... or F1x, F1y, .... or even sometimes Fx_1, Fy_2, ... !
-
-## Let’s open the ModelSetup.any file and in there the marker.any file to have a look at it:
+## Let’s open the LabSpecific.any file and in there the MarkerProtocol.any file to have a look at it:
 
 The ModelSetup file contains the marker topology of the data set. It links free floating markers with the markers on the human. Usually, there is no need to make major changes here. If you want to run your own C3D files with different marker names, you might have to change marker names and marker positions. This has to be done in the "Markers.any" file. Further instructions can be found in the file.
 
 ```
-// How it works: 
-// 
-// Marker on the Left Posterior Superior Iliac 
-// CreateMarkerDriver LPSI ( 
-// A marker on the skeleton is created! 
-// MarkerName= LPSI, 
-// Change the name here to the name of your Marker Protocol!: 
-// MarkerPlacement=Trunk.SegmentsLumbar.PelvisSeg, 
-// Marker is assigned to Pelvis Segment 
-// OptX="Off", OptY="Off", OptZ="On", 
-// Is the position of the Marker good, or does it need to be optimised? 
-// 
-// Please be aware that having to many Markers optimised can lead to model failure 
-// WeightX=1.0,WeightY=1.0,WeightZ=1.0, 
-// If you are convinced of the position of this Marker, you an increase the importance of it (weight) 
-// Model1=MotionAndParameterOptimizationModel, 
-// Model2= InverseDynamicModel, 
-// sRelOptScalingOnOff="On" 
-// Determine whether sRelOpt value will be scaled by the geometrical scaling funciton or not 
-// ) = { 
-// sRelOpt ={-0.06727544, -0.03, -0.045}; 
-// Position of the Marker on the skeleton, relativ to the segment. Please adjust! 
-// sRelOptDelta = {0, 0, 0} 
-// This value is optional. This value will be optimized and you can set the initial guess if you want. 
-// };
-
-// Hip/Pelvis
-
-// Marker on the Left Posterior Superior Iliac 
-CreateMarkerDriver LPSI (
- MarkerName= LPSI,
- MarkerPlacement=Trunk.SegmentsLumbar.PelvisSeg, 
- OptX="Off", OptY="Off", OptZ="On",
- WeightX=10.0,WeightY=10.0,WeightZ=10.0,
- Model1=MotionAndParameterOptimizationModel,
- Model2= InverseDynamicModel, sRelOptScalingOnOff="On" ) = 
-{
- sRelOpt ={-0.06727544, -0.03, -0.045};
+// Marker on the Left Posterior Superior Iliac
+CreateMarkerDriver LPSI ( 
+MarkerName= LPSI,
+MarkerPlacement=Trunk.SegmentsLumbar.PelvisSeg,
+OptX=OFF, OptY=OFF, OptZ=ON,
+UseC3DWeightResiduals=ON
+) = {
+  sRelOpt = {-0.145,0.02, -0.04};
 };
+```
+
+Same marker definition now with comments
+
+```
+#ifdef _LPSI
+// Marker on the Left Posterior Superior Iliac
+CreateMarkerDriver LPSI ( 
+
+//Change the name here to the name of your Marker Protocol!: 
+MarkerName= LPSI,   
+
+
+//Marker is assigned to Pelvis Segment 
+MarkerPlacement=Trunk.SegmentsLumbar.PelvisSeg,
+
+// Is the position of the Marker good, or does it need to be optimised?  
+OptX=OFF, OptY=OFF, OptZ=ON,
+
+//Leave this setting to ON if you may have small marker dropouts
+UseC3DWeightResiduals = ON
+
+) = {
+ //Position of the Marker on the skeleton, relativ to the segment. Please adjust!  the location is in the anatomical frame of segment
+  sRelOpt = {-0.145,0.02, -0.04};
+};
+#endif
+
+
 ```
 If you change the name of the anterior hip markers (RASIS & LASIS) you also have to change the names in the Mannequin.any.
 

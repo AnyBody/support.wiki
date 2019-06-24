@@ -100,6 +100,7 @@ ForcePlateAutoDetection Plate1(
   
 ## Let’s open the LabSpecific.any file 
 
+This files is mostly a file which links to other files which are specific for the lab setup but a few things need to be adjusted in the file itself. 
 
 Here we need to adjust the gravity. In some Gait Labs, Y is normal to the ground, however, sometimes it is the Z-direction:
 
@@ -183,23 +184,7 @@ UseC3DWeightResiduals = ON
 
 
 ```
-Please note that if you change the name of the anterior hip markers (RASIS, LASIS and RPSI) you also have to change these names in the TrialSpecificData.any, this is because the model is using these markers to get a good estimation on the initial pelvis orientation, see below. 
-
-```
-  // This class_template calculates the load time position and orientation of 
-   // the pelvis based on markers.
-   AutoPelvisPos AutoPos(RASIS=RASI, LASIS=LASI, BACK=RPSI) = {};
-
-```
-
-If these markers are named differently please change them to like this e.g.
-
-```
-  // This class_template calculates the load time position and orientation of 
-   // the pelvis based on markers.
-   AutoPelvisPos AutoPos(RASIS=MY_EQUIVALENT_RASI, LASIS=MY_EQUIVALENT_LASI, BACK=MY_EQUIVALENT_RPSI) = {};
-
-```
+Please note that if you have changed the hip markers names you will need to also modify these names in the TrialSpecific.any file.
 
 
 In the remaining MarkerProtocol file all the markers are created using class templates.
@@ -236,60 +221,23 @@ In this file you have to change the name of your C3D file:
 
 Additionally you can also alter the FirstFrame and LastFrame numbers if you want to cut away part of the trial data.
 
-
-
-Now open the SubjectSpecific.any file it contains the subject specific data
-
-As mentioned above, it will make the optimization easier if you have anthropometric data from your subject. You need to enter here height and weight of the subject. These two values will also be used for strength scaling of the muscles in the model. If you have individual segment lengths, please include them as well. This will help the initial guess.
+Please note that if you made a change the name of the anterior hip markers (RASIS, LASIS and RPSI) you also have to change these names in here in this file, this is because the model is using these markers to get a good estimation on the initial pelvis orientation, see below. 
 
 ```
-   Main.ModelSetup.SubjectSpecificData = 
-{
+  // This class_template calculates the load time position and orientation of 
+   // the pelvis based on markers.
+   AutoPelvisPos AutoPos(RASIS=RASI, LASIS=LASI, BACK=RPSI) = {};
 
-  Main.HumanModel.Anthropometrics = 
-  {
-     BodyMass = 66;
-     BodyHeight = 1.75;
-     
-     // These antrhopometric data will be used as initial guess for 
-     // the optimization alogorithm the optimization algoritm will
-     // allow changes to the segment lengths 
-     SegmentDimensions =
-     {
-       PelvisWidth = DesignVar(0.16); ///< Distance between hip joints
-       HeadHeight = DesignVar(0.13); ///< Height in neutral position from  C1HatNode to top of head
-       TrunkHeight = DesignVar(0.60);
-     
-       Right = 
-       {
-          UpperArmLength = DesignVar(0.30);
-          LowerArmLength = DesignVar(0.23);
-          HandLength = DesignVar(0.182);
-          HandBreadth = DesignVar(0.085);
-          
-          ThighLength = DesignVar(0.41); 
-          ShankLength = DesignVar(0.40);
-          FootLength = DesignVar(0.22);
-          
-       };
-     
-       Left = 
-       {
-          UpperArmLength = DesignVar(0.30);
-          LowerArmLength = DesignVar(0.23);
-          HandLength = DesignVar(0.182);
-          HandBreadth = DesignVar(0.085);
-          
-          ThighLength = DesignVar(0.41); 
-          ShankLength = DesignVar(0.40);
-          FootLength = DesignVar(0.22);    
-       };
-     };
-   }; //Main.HumanModel.Anthropometrics
-
-};
 ```
-Now open the TrialSpecific file:
+
+If these markers are named differently please change them to like this e.g.
+
+```
+  // This class_template calculates the load time position and orientation of 
+   // the pelvis based on markers.
+   AutoPelvisPos AutoPos(RASIS=MY_EQUIVALENT_RASI, LASIS=MY_EQUIVALENT_LASI, BACK=MY_EQUIVALENT_RPSI) = {};
+
+```
  
 The model needs an initial guess of the starting position. You can change starting positions (angles) in the different joints, but you can also change the initial position of the Pelvis wrt global, so you might need to change PelvisRotZ & X from 0 to 90 degrees:
 
@@ -355,6 +303,66 @@ The model needs an initial guess of the starting position. You can change starti
   };
 
 ```
+
+
+
+
+
+## Let’s open the SubjectSpecific.any file and have a look at it:
+
+Now open the SubjectSpecific.any file it contains the subject specific data
+
+As mentioned above, it will make the optimization easier if you have anthropometric data from your subject. You need to enter here height and weight of the subject. These two values will also be used for strength scaling of the muscles in the model. If you have individual segment lengths, please include them as well. This will help the initial guess.
+
+```
+   Main.ModelSetup.SubjectSpecificData = 
+{
+
+  Main.HumanModel.Anthropometrics = 
+  {
+     BodyMass = 66;
+     BodyHeight = 1.75;
+     
+     // These antrhopometric data will be used as initial guess for 
+     // the optimization alogorithm the optimization algoritm will
+     // allow changes to the segment lengths 
+     SegmentDimensions =
+     {
+       PelvisWidth = DesignVar(0.16); ///< Distance between hip joints
+       HeadHeight = DesignVar(0.13); ///< Height in neutral position from  C1HatNode to top of head
+       TrunkHeight = DesignVar(0.60);
+     
+       Right = 
+       {
+          UpperArmLength = DesignVar(0.30);
+          LowerArmLength = DesignVar(0.23);
+          HandLength = DesignVar(0.182);
+          HandBreadth = DesignVar(0.085);
+          
+          ThighLength = DesignVar(0.41); 
+          ShankLength = DesignVar(0.40);
+          FootLength = DesignVar(0.22);
+          
+       };
+     
+       Left = 
+       {
+          UpperArmLength = DesignVar(0.30);
+          LowerArmLength = DesignVar(0.23);
+          HandLength = DesignVar(0.182);
+          HandBreadth = DesignVar(0.085);
+          
+          ThighLength = DesignVar(0.41); 
+          ShankLength = DesignVar(0.40);
+          FootLength = DesignVar(0.22);    
+       };
+     };
+   }; //Main.HumanModel.Anthropometrics
+
+};
+```
+
+## Let’s open the ExtraDrivers.any file and have a look at it:
 
 Please close and save the file and let’s go back to the main file. Here you can click the LabSpecific.any file which links to the ExtraDrivers.any file:
 

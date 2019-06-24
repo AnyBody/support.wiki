@@ -5,7 +5,7 @@
     + [How to setup the model?](#how-to-setup-the-model)
     + [Let’s open the ForcePlates.any file:](#lets-open-the-forceplatesany-file)
     + [Let’s open the LabSpecific.any file:](#lets-open-the-labspecificany-file)
-    + [Let’s open the MarkerProtocol.any file:](#lets-open-the-labspecificany-file)
+    + [Let’s open the MarkerProtocol.any file:](#lets-open-the-markerprotocolany-file)
     + [Let’s open the TrialSpecific.any file:](#lets-open-the-trialspecificany-file)
     + [Let’s open the SubjectSpecific.any file:](#lets-open-the-subjectpecificany-file)
 

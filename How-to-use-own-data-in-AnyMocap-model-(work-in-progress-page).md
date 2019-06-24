@@ -56,7 +56,7 @@ There are two aspects, in order to setup a new protocol or gait lab, you need to
 
 Let's start with the Forceplates
 
-## Let’s open the Environment.any file and have a look at it:
+## Let’s open the ForcePlates.any file and have a look at it:
 
 The standard setup is using force plates of the type 4. Please look at C3D.org to read more about force plate types. You can create your own force plates type, but the most common plates are already setup in AnyBody. If you look into your C3D under Forceplate and Type you will see how many and what type you have. If you have a different type than type 4 you have to change a couple things.
 
@@ -78,51 +78,24 @@ Basic:
 
   Here are some examples how that might look like:
 
-AutoDetection, type 2, 2 plates, no calibration matrix, vertical direction Z
+AutoDetection, type 4, 2 plates, no calibration matrix, vertical direction Z
 
 ```
-    ForcePlateType2AutoDetection Plate1 (
-    PlateName = Plate1,
-    Folder =Main.ModelSetup.C3DFileData,
-    Limb1=  .BodyModelRef.Right.Leg.Seg.Foot,
-    Limb2=  .BodyModelRef.Left.Leg.Seg.Foot,
-    No=0,
-    VerticalDirection ="Z",
-    HeightTolerance=0.07,
-    VelThreshold=2.2,
-    Fx=Main.ModelSetup.C3DFileData.Analog.DataFiltered.Fx1,
-    Fy=Main.ModelSetup.C3DFileData.Analog.DataFiltered.Fy1,
-    Fz=Main.ModelSetup.C3DFileData.Analog.DataFiltered.Fz1,
-    Mx=Main.ModelSetup.C3DFileData.Analog.DataFiltered.Mx1,
-    My=Main.ModelSetup.C3DFileData.Analog.DataFiltered.My1,
-    Mz=Main.ModelSetup.C3DFileData.Analog.DataFiltered.Mz1,
-    FootPresent=HumanModelPresent)
-    ={
-    //  Cal=Main.ModelSetup.C3DFileData.Groups.FORCE_PLATFORM.CAL_MATRIX.Data[0];
-    //  Cal = .Ident;
-    };
-
-    ForcePlateType2AutoDetection Plate2 (
-    PlateName = Plate2,
-    Folder =Main.ModelSetup.C3DFileData,
-    Limb1=  .BodyModelRef.Right.Leg.Seg.Foot,
-    Limb2=  .BodyModelRef.Left.Leg.Seg.Foot,
-    No=1,
-    VerticalDirection ="Z",
-    HeightTolerance=0.07,
-    VelThreshold=2.2,
-    Fx=Main.ModelSetup.C3DFileData.Analog.DataFiltered.Fx2,
-    Fy=Main.ModelSetup.C3DFileData.Analog.DataFiltered.Fy2,
-    Fz=Main.ModelSetup.C3DFileData.Analog.DataFiltered.Fz2,
-    Mx=Main.ModelSetup.C3DFileData.Analog.DataFiltered.Mx2,
-    My=Main.ModelSetup.C3DFileData.Analog.DataFiltered.My2,
-    Mz=Main.ModelSetup.C3DFileData.Analog.DataFiltered.Mz2,
-    FootPresent=HumanModelPresent)
-    ={
-    //  Cal=Main.ModelSetup.C3DFileData.Groups.FORCE_PLATFORM.CAL_MATRIX.Data[0];
-    //  Cal = .Ident;
-    };
-
+ForcePlateAutoDetection Plate1(
+    PLATE_NO=1,
+    HeightTolerance = 0.07,
+    VelThreshold = 2.2,
+    FORCEPLATE_TYPE = 4,
+    ALLOW_MULTI_LIMB_CONTACT = OFF
+  ) = { };
+  
+  ForcePlateAutoDetection Plate2(
+    PLATE_NO=2,
+    HeightTolerance = 0.07,
+    VelThreshold = 2.2,
+    FORCEPLATE_TYPE = 4,
+    ALLOW_MULTI_LIMB_CONTACT = OFF
+  ) = { };
 ```
   
 Basic, type 3, 4 plates, no calibration matrix, sequence: touching plate A with right leg, then B with left foot, then C with right and D with left foot again:

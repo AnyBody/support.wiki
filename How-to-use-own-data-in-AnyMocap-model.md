@@ -147,7 +147,7 @@ In the following sequence, you can see what values are optimized in the paramete
 
 Now open the MarkerProtocol.any file to have a look at it (it is linked from the LabSpecific.any file):
 
-The ModelSetup file contains the marker topology of the data set. It links free floating markers with the markers on the human. Usually, there is no need to make major changes here. If you want to run your own C3D files with different marker names, you might have to change marker names and marker positions. This has to be done in the "Markers.any" file. Further instructions can be found in the file.
+The MarkerProtocol file contains the marker topology of the data set. It links free floating markers with the markers on the human. Usually, there is no need to make major changes here. If you want to run your own C3D files with different marker names, you might have to change marker names and marker positions. 
 
 ```
 // Marker on the Left Posterior Superior Iliac
@@ -190,10 +190,7 @@ UseC3DWeightResiduals = ON
 
 
 ```
-Please note that if you have changed the hip markers names you will need to also modify these names in the TrialSpecific.any file.
-
-
-In the remaining MarkerProtocol file all the markers are created using class templates.
+Please note that if you have changed the hip markers names you will need to also modify these names in the TrialSpecific.any file. (it is described in the section for the TrialSpecific.any file)
 
 Here is another example of a marker: 
 
@@ -215,15 +212,15 @@ UseC3DWeightResiduals=ON
  You can see in the code above that the Marker with a given name is here assigned to a body segment, e.g. RTHI is assigned to the right thigh segment. The RTHI marker is optimized in X, Y and Z direction (Opt_=”On”). The target marker is placed on the right thigh with an offset of sRelOpt = {x,y,z}. It is most likely that you place the markers in your Gait Lab differently on the skin, therefore you might have to adjust the marker's sRelOpt value. This sRelOpt value is in meter and represents the offset of the marker on the anatomical frame of the segment. The default used values are very close to most other marker protocols, so there is usually no need to change a lot. There is also a weight function in the code that weighs the optimization of this marker. You may be able to increase these weight values for a certain marker if that marker does not have serious soft tissue artifact(STA). Think before you make changes to the existing model if your changes make really sense! You cannot optimize too many marker directions and segment lengths, otherwise the model will not find a solution and will fail in the parameter identification study, because the optimization problem becomes unbounded. An example of a bad model would if you selected all markers on the the foot to be optimized. Then there is no way the model can find a solution because all ankel flexion angles are equally good. You can easily add new markers by copying markers in this section.
 
 
-Now close the files and save the changes when being asked.
-
 ## Modifications in TrialSpecific.any file:
 
-In this file you have to change the name of your C3D file:
+In this file you have to change the name of your C3D file (remember to also copy the file into the Input folder ):
 ```
   // This is the name of the trial c3d file without extension
   TrialFileName = "GaitNormal_1";
 ```
+
+
 
 Additionally you can also alter the FirstFrame and LastFrame numbers if you want to cut away part of the trial data.
 
@@ -245,7 +242,7 @@ If these markers are named differently please change them to like this e.g.
 
 ```
  
-The model needs an initial guess of the starting position. You can change starting positions (angles) in the different joints, but you can also change the initial position of the Pelvis wrt global, so you might need to change PelvisRotZ & X from 0 to 90 degrees:
+The model needs an initial guess of the starting position. You can change starting positions (angles) in the different joints
 
 ```
    Main.HumanModel.Mannequin.Posture = {
@@ -261,8 +258,6 @@ The model needs an initial guess of the starting position. You can change starti
    // PelvisRotY = 0.0;
    // PelvisRotZ = 0.0;
        
-    
-    
     PelvisThoraxExtension = 0;
     PelvisThoraxLateralBending = 0;
     PelvisThoraxRotation = 0;
@@ -310,15 +305,11 @@ The model needs an initial guess of the starting position. You can change starti
 
 ```
 
-
-
-
-
 ## Modifications in SubjectSpecific.any file:
 
 Now open the SubjectSpecific.any file it contains the subject specific data
 
-As mentioned above, it will make the optimization easier if you have anthropometric data from your subject. You need to enter here height and weight of the subject. These two values will also be used for strength scaling of the muscles in the model. If you have individual segment lengths, please include them as well. This will help the initial guess.
+It will make the optimization converge faster if you have anthropometric data from your subject. You need to enter here height and weight of the subject. These two values will also be used for strength scaling of the muscles in the model. If you have individual segment lengths, please include them as well. This will help the initial guess.
 
 ```
    Main.ModelSetup.SubjectSpecificData = 

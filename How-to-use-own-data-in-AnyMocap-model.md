@@ -8,6 +8,7 @@
     + [Modifications in MarkerProtocol.any file:](#modifications-in-markerprotocolany-file)
     + [Modifications in TrialSpecific.any file:](#modifications-in-trialspecificany-file)
     + [Modifications in SubjectSpecific.any file:](#modifications-in-subjectspecificany-file)
+    + [Modifications in ExtraDrivers.any file:](#modifications-in-extradriversany-file)
 
 - [Possible Errors](#possible-errors)
     + [Missing markers](#missing-markers)

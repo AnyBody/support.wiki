@@ -1,4 +1,4 @@
-[What do you need to process your own C3D model?](#what-do-you-need-to-process-your-own-c3d-model)
+-[What do you need to process your own C3D model?](#what-do-you-need-to-process-your-own-c3d-model)
     + [What is the structure of the MoCap Model example?](#what-is-the-structure-of-the-mocap-model-example)
     + [MotionAndParameterOptimization](#motionandparameteroptimization)
     + [InverseDynamics](#inversedynamics)

@@ -3,9 +3,12 @@
     + [MotionAndParameterOptimization](#motionandparameteroptimization)
     + [RunAnalysis](#RunAnalysis)
     + [How to setup the model?](#how-to-setup-the-model)
-    + [Let’s open the ForcePlates.any file and have a look at it:](#lets-open-the-forceplatesany-file-and-have-a-look-at-it)
-    + [Let’s open the ModelSetup.any file and in there the marker.any file to have a look at it:](#lets-open-the-modelsetupany-file-and-in-there-the-markerany-file-to-have-a-look-at-it)
-    + [Let’s open the TrialSpecific.any file and have a look at it:](#lets-open-the-trialspecificany-file-and-have-a-look-at-it)
+    + [Let’s open the ForcePlates.any file:](#lets-open-the-forceplatesany-file)
+    + [Let’s open the LabSpecific.any file:](#lets-open-the-labspecificany-file)
+    + [Let’s open the MarkerProtocol.any file:](#lets-open-the-labspecificany-file)
+    + [Let’s open the TrialSpecific.any file:](#lets-open-the-trialspecificany-file)
+    + [Let’s open the SubjectSpecific.any file:](#lets-open-the-subjectpecificany-file)
+
 - [Possible Errors](#possible-errors)
     + [Missing markers](#missing-markers)
     + [Missing calibration matrix definition](#missing-calibration-matrix-definition)
@@ -211,7 +214,7 @@ UseC3DWeightResiduals=ON
 
 Now close the files and save the changes when being asked.
 
-## Let’s open the TrialSpecific.any file and have a look at it:
+## Let’s open the TrialSpecific.any file:
 
 In this file you have to change the name of your C3D file:
 ```
@@ -308,7 +311,7 @@ The model needs an initial guess of the starting position. You can change starti
 
 
 
-## Let’s open the SubjectSpecific.any file and have a look at it:
+## Let’s open the SubjectSpecific.any file:
 
 Now open the SubjectSpecific.any file it contains the subject specific data
 
@@ -362,7 +365,7 @@ As mentioned above, it will make the optimization easier if you have anthropomet
 };
 ```
 
-## Let’s open the ExtraDrivers.any file and have a look at it:
+## Let’s open the ExtraDrivers.any file:
 
 Please close and save the file and let’s go back to the main file. Here you can click the LabSpecific.any file which links to the ExtraDrivers.any file:
 

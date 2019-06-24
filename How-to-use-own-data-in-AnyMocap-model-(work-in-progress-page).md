@@ -7,7 +7,7 @@
     + [Let’s open the LabSpecific.any file:](#lets-open-the-labspecificany-file)
     + [Let’s open the MarkerProtocol.any file:](#lets-open-the-markerprotocolany-file)
     + [Let’s open the TrialSpecific.any file:](#lets-open-the-trialspecificany-file)
-    + [Let’s open the SubjectSpecific.any file:](#lets-open-the-subjectpecificany-file)
+    + [Let’s open the SubjectSpecific.any file:](#lets-open-the-subjectspecificany-file)
 
 - [Possible Errors](#possible-errors)
     + [Missing markers](#missing-markers)

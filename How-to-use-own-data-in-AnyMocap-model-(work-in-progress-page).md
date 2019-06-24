@@ -32,34 +32,21 @@
 
 ## What is the structure of the MoCap Model example?
 
-In the folder MoCap Model are three subfolders, one for the Input (eg C3D), one for the Model and one for the Output. There are also 2 main files, one only analyzing the Lower Body, and the other one analyzing the Full Body. For increased computational time it is better to use only the lower body when looking at knee or hip for example...
+Please see [Documentation of AnyMocap model in AMMR ](https://anyscript.org/ammr-doc/anymocap/index.html) to learn more about the structure of the mocap models.
 
-Let’s get started, and open the model with the Main file MoCapModel_LowerBody.Main.any. On top, you can find some define statements, let's ignore them for now. The model is divided into two parts, the MotionAndParameterOptimization Study and the InverseDynamics Study. You can switch between both studies by changing 0 (=Off) to 1 (=On). If you want to analyze a new motion capture trial and have a new C3D file, you need to start with the MotionAndParameterOptimization first!
+In the folder MocapExamples folder three several models this description fits Plug-in-gait_Simple but most of the description is applicable to the Plug-in-gait-MultiTrial_StandingRef also. The Plug-in-gait_Simple folder containsthree  subfolders, one for the Input (eg C3D), one for the Setup and one for the Output. There are also 3 main files, one only analyzing the Lower Body, and one analyzing the Full Body and one for the Full Body with ground reaction force prediction. It is an advantage to use only the lower body when looking at knee or hip for example, it same computational time.
 
-```
-    //Set this to 1 if you want to run the motion and Parameter Optimization identification
-    //**************************************************
-    #ifndef MotionAndParameterOptimizationModel
-    
-    #define MotionAndParameterOptimizationModel 1
-    
-    #endif
-    
-    //Set this to 1 if you want to run the inverse dynamic analysis
-    #ifndef InverseDynamicModel
-    
-    #define InverseDynamicModel 0
-    
-    #endif
-    //Usually only have one of the two switches active so set the inactive analysis to 0
-    //**************************************************
-```
+Let’s get started, and open the model with the Main file LowerExtremity.Main.any.
+ 
+To learn more about how to use the different built in studies in this model please see the [AnyMocap tutorial](https://anyscript.org/tutorials/Making_things_move/lesson5.html) it shows how to use the model loading an existing data file. The following part describes how to modify the model to use your own data.
 
-## MotionAndParameterOptimization
+The model has two built in operation sequences RunParameterIdentification and RunAnalysis Study. If you want to analyze a new motion capture trial and have a new C3D file, you need to start with the RunParameterIdentification first!
+
+## RunParameterIdentification 
 
 In this study, the C3D file will be loaded and used. The Markers of the recording will be used assigned to a body segment. The position of the markers, the joint axis, or joint centers will be determined to find the optimal Motion. The segment lengths will be optimized suing the recorded motion. This study is pure kinematics. The forces are not used, therefore the muscles will not be activated in this procedure. After finding the optimal motion and parameters, the joint angles will be exported into .txt files.
 
-## InverseDynamics
+## RunAnalysis 
 
 In this study, the motion will come from the previously generated .txt files and the forces from the C3D file will be added. The Body Model will be used with muscles. In this study, muscle activations and forces will be calculated and therefore joint reaction forces will be calculated. The process of using Motion and external forces as input is called “inverse dynamics”.
 

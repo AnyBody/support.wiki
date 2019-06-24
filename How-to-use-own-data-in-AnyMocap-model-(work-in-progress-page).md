@@ -136,7 +136,7 @@ In the following sequence, you can see what values are optimized in the paramete
 
 
 
-
+## Let's open the MarkerProtocol.any file:
 
 Now open the MarkerProtocol.any file to have a look at it (it is linked from the LabSpecific.any file):
 

@@ -98,7 +98,47 @@ ForcePlateAutoDetection Plate1(
   ) = { };
 ```
   
-## Let’s open the LabSpecific.any file and in there the MarkerProtocol.any file to have a look at it:
+## Let’s open the LabSpecific.any file 
+
+
+Here we need to adjust the gravity. In some Gait Labs, Y is normal to the ground, however, sometimes it is the Z-direction:
+
+```
+ AnyVector Gravity = {0, -9.81, 0}; // Y direction is normal to the ground
+```
+
+
+In the following sequence, you can see what values are optimized in the parameters optimization study. The segment lengths are optimized when you see an “On” after the segment name. Sometimes, it helps if you exclude certain parameters here. If the Model is setup to optimize too many parameters (and markers / see below), there is a possibility that the model will not find a solution for the optimization process and it will fail. For instance, if you don’t use any markers on the trunk segment, then ‘TrunkHeightOnOff’ value should be set as ‘Off’.
+
+```
+       // This adds different segment length as design variables to 
+  // to the parameter identification study (Main.Studies.ParameterIdentification)
+  // This allows the segment length to be optimized in based on the markers/motion
+  OptimizeAnthropometricsOnOff OptimizeAntropometricsOnOff (
+    PELVIS_WIDTH = ON , 
+    HEAD_HEIGHT = OFF, 
+    TRUNK_HEIGHT= ON, 
+    RIGHT_THIGH_LENGTH= ON, 
+    LEFT_THIGH_LENGTH = ON,
+    RIGHT_SHANK_LENGTH= ON, 
+    LEFT_SHANK_LENGTH = ON,
+    RIGHT_FOOT_LENGTH= ON, 
+    LEFT_FOOT_LENGTH = ON,
+    RIGHT_UPPERARM_LENGTH= INCLUDE_UPPERBODY, 
+    LEFT_UPPERARM_LENGTH = INCLUDE_UPPERBODY,
+    RIGHT_LOWERARM_LENGTH= INCLUDE_UPPERBODY, 
+    LEFT_LOWERARM_LENGTH = INCLUDE_UPPERBODY,
+    RIGHT_HAND_LENGTH= OFF, 
+    LEFT_HAND_LENGTH = OFF,
+    LEFT_RIGHT_SYMMETRY = ON
+  ) ={};
+```
+
+
+
+
+
+Now open the MarkerProtocol.any file to have a look at it (it is linked from the LabSpecific.any file):
 
 The ModelSetup file contains the marker topology of the data set. It links free floating markers with the markers on the human. Usually, there is no need to make major changes here. If you want to run your own C3D files with different marker names, you might have to change marker names and marker positions. This has to be done in the "Markers.any" file. Further instructions can be found in the file.
 
@@ -190,52 +230,64 @@ Now close the files and save the changes when being asked.
 
 In this file you have to change the name of your C3D file:
 ```
- AnyString NameOfFile ="GaitNormal0001"; //Write the name of the file here
+  // This is the name of the trial c3d file without extension
+  TrialFileName = "GaitNormal_1";
 ```
-Please adjust the gravity. In some Gait Labs, Y is normal to the ground, however, sometimes it is the Z-direction:
 
-```
- AnyVector Gravity = {0, -9.81, 0}; // Y direction is normal to the ground
-```
+Additionally you can also alter the FirstFrame and LastFrame numbers if you want to cut away part of the trial data.
+
+
+
+Now open the SubjectSpecific.any file it contains the subject specific data
 
 As mentioned above, it will make the optimization easier if you have anthropometric data from your subject. You need to enter here height and weight of the subject. These two values will also be used for strength scaling of the muscles in the model. If you have individual segment lengths, please include them as well. This will help the initial guess.
 
 ```
-     //These antrhopometric data will be used as initial guess for the optimization
-     // alogorithm the optimization algoritm will allow changes to the 
-     //segment lengths
-     AnyFolder Anthropometrics={
-       AnyVar BodyMass=62;  //the mass is automatically distributed to the segments
-       AnyVar BodyHeight=1.73;  //height
-   
-      AnyVar ThighLength= 0.4234534;  //rigth and left side is mirrored 
-      AnyVar ShankLength= 0.4120814;
-      AnyVar FootLength=0.21;
-      AnyVar PelvisWidth=0.16; //distance between hip joints
-   
-      AnyVar HeadHeight = 0.14;//height in neutral position from  C1HatNode to top of head
-      AnyVar TrunkHeight = 0.620233;//height in neautral position from  C1HatNode to L5SacrumJnt
-      AnyVar UpperArmLength = 0.340079;
-      AnyVar LowerArmLength =0.2690167;
-      AnyVar HandLength = 0.182;
-      AnyVar HandBreadth = 0.085;
-    };
-```
+   Main.ModelSetup.SubjectSpecificData = 
+{
 
-In the following sequence, you can see what values are optimized in the parameters optimization study. The segment lengths are optimized when you see an “On” after the segment name. Sometimes, it helps if you exclude certain parameters here. If the Model is setup to optimize too many parameters (and markers / see below), there is a possibility that the model will not find a solution for the optimization process and it will fail. For instance, if you don’t use any markers on the trunk segment, then ‘TrunkHeightOnOff’ value should be set as ‘Off’.
+  Main.HumanModel.Anthropometrics = 
+  {
+     BodyMass = 66;
+     BodyHeight = 1.75;
+     
+     // These antrhopometric data will be used as initial guess for 
+     // the optimization alogorithm the optimization algoritm will
+     // allow changes to the segment lengths 
+     SegmentDimensions =
+     {
+       PelvisWidth = DesignVar(0.16); ///< Distance between hip joints
+       HeadHeight = DesignVar(0.13); ///< Height in neutral position from  C1HatNode to top of head
+       TrunkHeight = DesignVar(0.60);
+     
+       Right = 
+       {
+          UpperArmLength = DesignVar(0.30);
+          LowerArmLength = DesignVar(0.23);
+          HandLength = DesignVar(0.182);
+          HandBreadth = DesignVar(0.085);
+          
+          ThighLength = DesignVar(0.41); 
+          ShankLength = DesignVar(0.40);
+          FootLength = DesignVar(0.22);
+          
+       };
+     
+       Left = 
+       {
+          UpperArmLength = DesignVar(0.30);
+          LowerArmLength = DesignVar(0.23);
+          HandLength = DesignVar(0.182);
+          HandBreadth = DesignVar(0.085);
+          
+          ThighLength = DesignVar(0.41); 
+          ShankLength = DesignVar(0.40);
+          FootLength = DesignVar(0.22);    
+       };
+     };
+   }; //Main.HumanModel.Anthropometrics
 
-```
-      OptimizeAnthropometricsOnOff OptimizeOnOff (
-      PelvisWidthOnOff ="On", 
-      ThighLengthOnOff="On", 
-      ShankLengthOnOff="On", 
-      FootLengthOnOff="On", 
-      HeadHeightOnOff="Off", 
-      TrunkHeightOnOff="On", 
-      UpperArmLengthOnOff="Off",
-      LowerArmLengthOnOff="Off",
-      Model1=MotionAndParameterOptimizationModel, Model2= InverseDynamicModel
-      ) ={};
+};
 ```
 
 The model needs an initial guess of the starting position. You can change starting positions (angles) in the different joints, but you can also change the initial position of the Pelvis wrt global, so you might need to change PelvisRotZ & X from 0 to 90 degrees:

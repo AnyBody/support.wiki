@@ -2,7 +2,7 @@
     + [What is the structure of the MoCap Model example?](#what-is-the-structure-of-the-mocap-model-example)
     + [MotionAndParameterOptimization](#motionandparameteroptimization)
     + [RunAnalysis](#RunAnalysis)
-    + [How to setup the model?](#how-to-setup-the-model)
+- [How to setup the model?](#how-to-setup-the-model)
     + [Let’s open the ForcePlates.any file:](#lets-open-the-forceplatesany-file)
     + [Let’s open the LabSpecific.any file:](#lets-open-the-labspecificany-file)
     + [Let’s open the MarkerProtocol.any file:](#lets-open-the-markerprotocolany-file)

@@ -142,7 +142,7 @@ In the following sequence, you can see what values are optimized in the paramete
 
 
 
-## Modifications to MarkerProtocol.any file:
+## Modifications in MarkerProtocol.any file:
 
 Now open the MarkerProtocol.any file to have a look at it (it is linked from the LabSpecific.any file):
 
@@ -216,7 +216,7 @@ UseC3DWeightResiduals=ON
 
 Now close the files and save the changes when being asked.
 
-## Modifications to TrialSpecific.any file:
+## Modifications in TrialSpecific.any file:
 
 In this file you have to change the name of your C3D file:
 ```
@@ -313,7 +313,7 @@ The model needs an initial guess of the starting position. You can change starti
 
 
 
-## Modifications to SubjectSpecific.any file:
+## Modifications in SubjectSpecific.any file:
 
 Now open the SubjectSpecific.any file it contains the subject specific data
 
@@ -367,7 +367,7 @@ As mentioned above, it will make the optimization easier if you have anthropomet
 };
 ```
 
-## Let’s open the ExtraDrivers.any file:
+## Modifications in ExtraDrivers.any file:
 
 Please close and save the file and let’s go back to the main file. Here you can click the LabSpecific.any file which links to the ExtraDrivers.any file:
 

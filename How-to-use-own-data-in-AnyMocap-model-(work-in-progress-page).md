@@ -135,16 +135,54 @@ OptX=OFF, OptY=OFF, OptZ=ON,
 UseC3DWeightResiduals = ON
 
 ) = {
- //Position of the Marker on the skeleton, relativ to the segment. Please adjust!  the location is in the anatomical frame of segment
+ //Position of the Marker on the skeleton, relativ to the segment. Please adjust!
+ // the location is in the anatomical frame of segment
   sRelOpt = {-0.145,0.02, -0.04};
 };
 #endif
 
 
 ```
-If you change the name of the anterior hip markers (RASIS & LASIS) you also have to change the names in the Mannequin.any.
+Please note that if you change the name of the anterior hip markers (RASIS, LASIS and RPSI) you also have to change these names in the TrialSpecificData.any, this is because the model is using these markers to get a good estimation on the initial pelvis orientation, see below. 
 
-In the final part of the ModelSetup.any file all the markers are created using class templates. You can see in the code above that the Marker with a given name is here assigned to a body segment, e.g. RTHI is assigned to the right thigh segment. The RTHI marker is optimized in X, Y and Z direction (Opt_=”On”). The target marker is placed on the right thigh with an offset of sRelOpt = {x,y,z}. It is most likely that you place the markers in your Gait Lab different into the segments, therefore you might have to adjust the marker's sRelOpt value. This sRelOpt value is in meter and represents the offset of the marker on the segment. The default used values are very close to most other marker protocols, so there is usually no need to change a lot. There is also a weight function in the code that weighs the optimization of this marker. You may be able to increase these weight values for a certain marker if that marker does not have serious soft tissue artifact(STA). Think before you make changes to the existing model if your changes make really sense! You cannot optimize too many marker directions and segment lengths, otherwise the model will not find a solution and will fail in the study. You can add easily new markers by adding a new marker to this section.
+```
+  // This class_template calculates the load time position and orientation of 
+   // the pelvis based on markers.
+   AutoPelvisPos AutoPos(RASIS=RASI, LASIS=LASI, BACK=RPSI) = {};
+
+```
+
+If these markers are named differently please change them to like this e.g.
+
+```
+  // This class_template calculates the load time position and orientation of 
+   // the pelvis based on markers.
+   AutoPelvisPos AutoPos(RASIS=MY_EQUIVALENT_RASI, LASIS=MY_EQUIVALENT_LASI, BACK=MY_EQUIVALENT_RPSI) = {};
+
+```
+
+
+In the remaining MarkerProtocol file all the markers are created using class templates.
+
+Here is another example of a marker: 
+
+```
+//// Lower Extremity Markers
+#ifdef _RTHI
+// Marker on the Right Thigh
+CreateMarkerDriver RTHI ( 
+MarkerName=  RTHI,
+OptX=ON,OptY=ON,OptZ=ON,
+MarkerPlacement =Right.Leg.Seg.Thigh,
+WeightX=1.0,WeightY=1.0,WeightZ=1.0,
+UseC3DWeightResiduals=ON
+)= {
+  sRelOpt = {0.00, -0.15, 0.1};
+};
+#endif
+```
+ You can see in the code above that the Marker with a given name is here assigned to a body segment, e.g. RTHI is assigned to the right thigh segment. The RTHI marker is optimized in X, Y and Z direction (Opt_=”On”). The target marker is placed on the right thigh with an offset of sRelOpt = {x,y,z}. It is most likely that you place the markers in your Gait Lab differently on the skin, therefore you might have to adjust the marker's sRelOpt value. This sRelOpt value is in meter and represents the offset of the marker on the anatomical frame of the segment. The default used values are very close to most other marker protocols, so there is usually no need to change a lot. There is also a weight function in the code that weighs the optimization of this marker. You may be able to increase these weight values for a certain marker if that marker does not have serious soft tissue artifact(STA). Think before you make changes to the existing model if your changes make really sense! You cannot optimize too many marker directions and segment lengths, otherwise the model will not find a solution and will fail in the parameter identification study, because the optimization problem becomes unbounded. An example of a bad model would if you selected all markers on the the foot to be optimized. Then there is no way the model can find a solution because all ankel flexion angles are equally good. You can easily add new markers by copying markers in this section.
+
 
 Now close the files and save the changes when being asked.
 

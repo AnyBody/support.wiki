@@ -61,7 +61,7 @@ There are two aspects, in order to setup a new protocol or gait lab, you need to
 
 Let's start with the Forceplates
 
-## Let’s open the ForcePlates.any file:
+## Modification in ForcePlates.any file:
 
 The standard setup is using force plates of the type 4. Please look at C3D.org to read more about force plate types. You can create your own force plates type, but the most common plates are already setup in AnyBody. If you look into your C3D under Forceplate and Type you will see how many and what type you have. If you have a different type than type 4 you have to change a couple things.
 

@@ -3,11 +3,11 @@
     + [MotionAndParameterOptimization](#motionandparameteroptimization)
     + [RunAnalysis](#RunAnalysis)
 - [How to setup the model?](#how-to-setup-the-model)
-    + [Let’s open the ForcePlates.any file:](#lets-open-the-forceplatesany-file)
-    + [Let’s open the LabSpecific.any file:](#lets-open-the-labspecificany-file)
-    + [Let’s open the MarkerProtocol.any file:](#lets-open-the-markerprotocolany-file)
-    + [Let’s open the TrialSpecific.any file:](#lets-open-the-trialspecificany-file)
-    + [Let’s open the SubjectSpecific.any file:](#lets-open-the-subjectspecificany-file)
+    + [Modification in ForcePlates.any file:](#modifications-in-forceplatesany-file)
+    + [Modification in LabSpecific.any file:](#modifications-in-labspecificany-file)
+    + [Modification in MarkerProtocol.any file:](#modifications-in-markerprotocolany-file)
+    + [Modification in TrialSpecific.any file:](#modifications-in-trialspecificany-file)
+    + [Modification in SubjectSpecific.any file:](#modifications-in-subjectspecificany-file)
 
 - [Possible Errors](#possible-errors)
     + [Missing markers](#missing-markers)
@@ -103,7 +103,7 @@ ForcePlateAutoDetection Plate1(
   ) = { };
 ```
   
-## Let’s open the LabSpecific.any file 
+## Modification to LabSpecific.any file 
 
 This files is mostly a file which links to other files which are specific for the lab setup but a few things need to be adjusted in the file itself. 
 
@@ -142,7 +142,7 @@ In the following sequence, you can see what values are optimized in the paramete
 
 
 
-## Let's open the MarkerProtocol.any file:
+## Modifications to MarkerProtocol.any file:
 
 Now open the MarkerProtocol.any file to have a look at it (it is linked from the LabSpecific.any file):
 
@@ -216,7 +216,7 @@ UseC3DWeightResiduals=ON
 
 Now close the files and save the changes when being asked.
 
-## Let’s open the TrialSpecific.any file:
+## Modifications to TrialSpecific.any file:
 
 In this file you have to change the name of your C3D file:
 ```
@@ -313,7 +313,7 @@ The model needs an initial guess of the starting position. You can change starti
 
 
 
-## Let’s open the SubjectSpecific.any file:
+## Modifications to SubjectSpecific.any file:
 
 Now open the SubjectSpecific.any file it contains the subject specific data
 

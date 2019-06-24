@@ -369,9 +369,7 @@ As mentioned above, it will make the optimization easier if you have anthropomet
 
 ## Modifications in ExtraDrivers.any file:
 
-Please close and save the file and let’s go back to the main file. Here you can click the LabSpecific.any file which links to the ExtraDrivers.any file:
-
-There are several extra drivers defined for the case that not sufficient kinematic information has been recorded. For example if there are no markers on the upper body, you can switch on trunk drivers to drive the upper body with sepcial drivers and not with motion capture.
+The ExtraDrivers.any file contains additional drivers which can be added to the model these drivers helps driving the motion together with the markers in the case there are not sufficient kinematic information recorded. For example if there are no markers on the upper body, you can switch on trunk drivers to drive the upper body with sepcial drivers and not with motion capture.
 
 # Possible Errors
 

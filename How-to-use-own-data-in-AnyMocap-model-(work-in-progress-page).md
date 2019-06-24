@@ -103,7 +103,7 @@ ForcePlateAutoDetection Plate1(
   ) = { };
 ```
   
-## Modifications to LabSpecific.any file 
+## Modifications in LabSpecific.any file 
 
 This files is mostly a file which links to other files which are specific for the lab setup but a few things need to be adjusted in the file itself. 
 

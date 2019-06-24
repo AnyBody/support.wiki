@@ -1,7 +1,7 @@
 - [What do you need to process your own C3D model?](#what-do-you-need-to-process-your-own-c3d-model)
     + [What is the structure of the MoCap Model example?](#what-is-the-structure-of-the-mocap-model-example)
     + [MotionAndParameterOptimization](#motionandparameteroptimization)
-    + [InverseDynamics](#inversedynamics)
+    + [RunAnalysis](#RunAnalysis)
     + [How to setup the model?](#how-to-setup-the-model)
     + [Let’s open the Environment.any file and have a look at it:](#lets-open-the-environmentany-file-and-have-a-look-at-it)
     + [Let’s open the ModelSetup.any file and in there the marker.any file to have a look at it:](#lets-open-the-modelsetupany-file-and-in-there-the-markerany-file-to-have-a-look-at-it)

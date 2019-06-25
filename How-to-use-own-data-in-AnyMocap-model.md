@@ -114,11 +114,10 @@ Here we need to adjust the gravity. In some Gait Labs, Y is normal to the ground
  AnyVector Gravity = {0, -9.81, 0}; // Y direction is normal to the ground
 ```
 
-
 In the following sequence, you can see what values are optimized in the parameters optimization study. The segment lengths are optimized when you see an “On” after the segment name. Sometimes, it helps if you exclude certain parameters here. If the Model is setup to optimize too many parameters (and markers / see below), there is a possibility that the model will not find a solution for the optimization process and it will fail. For instance, if you don’t use any markers on the trunk segment, then ‘TrunkHeightOnOff’ value should be set as ‘Off’.
 
 ```
-       // This adds different segment length as design variables to 
+  // This adds different segment length as design variables to 
   // to the parameter identification study (Main.Studies.ParameterIdentification)
   // This allows the segment length to be optimized in based on the markers/motion
   OptimizeAnthropometricsOnOff OptimizeAntropometricsOnOff (
@@ -140,8 +139,6 @@ In the following sequence, you can see what values are optimized in the paramete
     LEFT_RIGHT_SYMMETRY = ON
   ) ={};
 ```
-
-
 
 ## Modifications in MarkerProtocol.any file:
 
@@ -209,7 +206,19 @@ UseC3DWeightResiduals=ON
 };
 #endif
 ```
- You can see in the code above that the Marker with a given name is here assigned to a body segment, e.g. RTHI is assigned to the right thigh segment. The RTHI marker is optimized in X, Y and Z direction (Opt_=”On”). The target marker is placed on the right thigh with an offset of sRelOpt = {x,y,z}. It is most likely that you place the markers in your Gait Lab differently on the skin, therefore you might have to adjust the marker's sRelOpt value. This sRelOpt value is in meter and represents the offset of the marker on the anatomical frame of the segment. The default used values are very close to most other marker protocols, so there is usually no need to change a lot. There is also a weight function in the code that weighs the optimization of this marker. You may be able to increase these weight values for a certain marker if that marker does not have serious soft tissue artifact(STA). Think before you make changes to the existing model if your changes make really sense! You cannot optimize too many marker directions and segment lengths, otherwise the model will not find a solution and will fail in the parameter identification study, because the optimization problem becomes unbounded. An example of a bad model would if you selected all markers on the the foot to be optimized. Then there is no way the model can find a solution because all ankel flexion angles are equally good. You can easily add new markers by copying markers in this section.
+ You can see in the code above that the Marker with a given name is here assigned to a body segment, e.g. RTHI is assigned to the right thigh segment. The RTHI marker is optimized in X, Y and Z direction (Opt_=”On”). The target marker is placed on the right thigh with an offset of sRelOpt = {x,y,z}. It is most likely that you place the markers in your Gait Lab differently on the skin, therefore you might have to adjust the marker's sRelOpt value. This sRelOpt value is in meter and represents the offset of the marker on the anatomical frame of the segment.
+
+To visualize the anatomical frame you can add the code below anywhere in your model (needs to be within Main brackets)
+
+```
+Main.HumanModel.BodyModel.Right.Leg.Seg.Shank.AnatomicalFrame ={
+AnyDrawRefFrame drw ={ScaleXYZ={1,1,1}*0.3; RGB={0,0,1};};
+};
+```
+It is also possible to locate the Anatomical frame in the ModelTree, Right click then select ModelView->RefFrames->Show
+
+
+ The default used values are very close to most other marker protocols, so there is usually no need to change a lot. There is also a weight function in the code that weighs the optimization of this marker. You may be able to increase these weight values for a certain marker if that marker does not have serious soft tissue artifact(STA). Think before you make changes to the existing model if your changes make really sense! You cannot optimize too many marker directions and segment lengths, otherwise the model will not find a solution and will fail in the parameter identification study, because the optimization problem becomes unbounded. An example of a bad model would if you selected all markers on the the foot to be optimized. Then there is no way the model can find a solution because all ankel flexion angles are equally good. You can easily add new markers by copying markers in this section.
 
 
 ## Modifications in TrialSpecific.any file:

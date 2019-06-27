@@ -72,7 +72,7 @@ More Tips & Tricks can be found on the [AnyBody YouTube channel](http://www.yout
 
 
 ## Error Messages
-* [[General]]
+* [[Errors]]
 
 ## Third party models
 ### Laboratoire de recherche en Imagerie et Orthopedie (LIO)

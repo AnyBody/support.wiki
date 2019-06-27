@@ -233,7 +233,7 @@ In this file you have to change the name of your C3D file (remember to also copy
 
 Additionally you can also alter the FirstFrame and LastFrame numbers if you want to cut away part of the trial data.
 
-Please note that if you made a change the name of the anterior hip markers (RASIS, LASIS and RPSI) you also have to change these names in here in this file, this is because the model is using these markers to get a good estimation on the initial pelvis orientation, see below. 
+Please note that if you made a change to the name of the anterior hip markers (RASIS, LASIS and RPSI) you also have to change these names in here in this file, this is because the model is using these markers to get a good estimation on the initial pelvis orientation, see below. 
 
 ```
   // This class_template calculates the load time position and orientation of 
@@ -251,7 +251,9 @@ If these markers are named differently please change them to like this e.g.
 
 ```
  
-The model needs an initial guess of the starting position. You can change starting positions (angles) in the different joints
+The model needs an initial guess of the starting position. You can change starting positions (angles) in the different joints. Note the initial guess just need to be good enough to get the first kinematic step solved, the initial position has no impact on results.
+
+Alternatively it is possible to out-comment the AutoPelvisPos line and provide directly the position of the pelvis, but this then needs to be done manually (see out-commented lines below).
 
 ```
    Main.HumanModel.Mannequin.Posture = {

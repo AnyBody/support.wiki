@@ -60,6 +60,9 @@ In this study, the motion will come from the previously generated .txt files and
 
 There are two aspects, in order to setup a new protocol or gait lab, you need to adjust the forceplates in the environment file and the markersetup in the modelsetup. If you have done that and want to simulate different trials, you need to adapt the trialspecific data.
 
+An easy way to get an overview of which data you have in the C3D file is to use the program Mokka, it also you to easily load the C3D and browser and visualize it's data. Mokka can be found at this link  [Mokka](https://biomechanical-toolkit.github.io/mokka/)
+
+
 Let's start with the Forceplates
 
 ## Modifications in ForcePlates.any file:
@@ -376,7 +379,7 @@ It will make the optimization converge faster if you have anthropometric data fr
 
 ## Modifications in ExtraDrivers.any file:
 
-The ExtraDrivers.any file contains additional drivers which can be added to the model these drivers helps driving the motion together with the markers in the case there are not sufficient kinematic information recorded. For example if there are no markers on the upper body, you can switch on trunk drivers to drive the upper body with sepcial drivers and not with motion capture.
+The ExtraDrivers.any file contains additional drivers which can be added to the model these drivers helps driving the motion together with the markers in the case there are not sufficient kinematic information recorded. For example if there are no markers on the upper body, you can switch on trunk drivers to drive the upper body with special drivers and not with motion capture.
 
 # Possible Errors
 
@@ -426,7 +429,7 @@ This error message means that you don’t have a calibration matrix in your C3D 
     };
 ```
 
-## Model is kinematically unconstrained
+## Model is kinematically unconstrained 
 
 Following warning may occur during loading and then following error message during running the model:
 
@@ -444,6 +447,10 @@ Following warning may occur during loading and then following error message duri
 ```
 
 This means you don’t have enough drivers for your model. It might be that you don’t have markers on you upper body. In that case you need to introduce drivers that fix your upper body model separately. There are more explanations on the Wiki or the Forum at www.anyscript.org.
+
+##  Kinematic analysis fails with "indefinite positions"
+
+This is the same reason and cure as in a is kinematically unconstrained model see above. This can happen e.g. in a model with only one marker on entire upper-body, such a model will be undetermined for pelvis-thorax rotations and head motion and extra drivers is needed. 
 
 ## Kinematic analysis fails
 

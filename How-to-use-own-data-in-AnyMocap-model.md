@@ -18,6 +18,7 @@
     + [What is the correct force plate type from the C3D files?](#what-is-the-correct-force-plate-type-from-the-c3d-files)
     + [What's the difference between the ForcePlateType4AutoDetection and ForcePlateType4 files?](#what's-the-difference-between-the-forceplatetype4autodetection-and-forceplatetype4-files?)
     + [How to run MotionAndParameterOptimizationModel process using MoCap model if there are some missing markers on the upper body?](#how-to-run-motionandparameteroptimizationmodel-process-using-mocap-model-if-there-are-some-missing-markers-on-the-upper-body)
+    + [When i run the parameter optimization it fails](#When-i-run-the-parameter-optimization-it-fails)
     + [How to change my model when the lab coordinate system is different from that of the default MoCap model?](#how-to-change-my-model-when-the-lab-coordinate-system-is-different-from-that-of-the-default-mocap-model)
 
 

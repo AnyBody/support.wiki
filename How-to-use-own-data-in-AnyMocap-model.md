@@ -481,6 +481,21 @@ There are some extra drivers pre-defined in the "ExtraDrivers.any" file. They ca
 
 But of course you should know that because you are missing some kinematic information of upper body segments, the analysis result would not be better than when you have full kinematic information of the whole body.
 
+## When i run the parameter optimization it fails
+It is important that the optimization problem is bounded. 
+Examples of things which can go wrong are:
++ No markers on Thorax and Head but trunk height and head height is still being optimized, this will fail since there is no way for the optimizer to determine a good height with no markers available. To fix go to the LabSpecific.any file and switch off optimization on TrunkHeight and HeadHeight
+
+` OptimizeAnthropometricsOnOff OptimizeAntropometricsOnOff (
+    PELVIS_WIDTH = ON , 
+    HEAD_HEIGHT = OFF, 
+    TRUNK_HEIGHT= OFF, 
+`
++ All makers on the foot are free to be optimized in all directions: This will fails because it can not be determined what should be the flexion and inversion angles, all marker positions are equally "good". To fix this lock some of the marker positions to be not optimized (OptX=OFF, OptY=OFF, OptZ=OFF)
+
+
+
+
 ## How to change my model when the lab coordinate system is different from that of the default MoCap model?
 
 In general, VICON system uses 'Z' axis as its vertical direction of the lab coordinate system.

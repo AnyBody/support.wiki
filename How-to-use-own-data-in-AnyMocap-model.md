@@ -484,16 +484,26 @@ But of course you should know that because you are missing some kinematic inform
 ## When i run the parameter optimization it fails
 It is important that the optimization problem is bounded. 
 Examples of things which can go wrong are:
-+ No markers on Thorax and Head but trunk height and head height is still being optimized, this will fail since there is no way for the optimizer to determine a good height with no markers available. To fix go to the LabSpecific.any file and switch off optimization on TrunkHeight and HeadHeight
++ No markers on Thorax and Head but trunk height and head height is still being optimized, this will fail since there is no way for the optimizer to determine a good height with no markers available. To fix it go to the LabSpecific.any file and switch off optimization on TrunkHeight and HeadHeight
 
 ` OptimizeAnthropometricsOnOff OptimizeAntropometricsOnOff (
     PELVIS_WIDTH = ON , 
     HEAD_HEIGHT = OFF, 
     TRUNK_HEIGHT= OFF, 
 `
-+ All makers on the foot are free to be optimized in all directions: This will fails because it can not be determined what should be the flexion and inversion angles, all marker positions are equally "good". To fix this lock some of the marker positions to be not optimized (OptX=OFF, OptY=OFF, OptZ=OFF)
++ All makers on the foot are free to be optimized in all directions: This will fails because it can not be determined what should be the flexion and inversion angles, all marker positions are equally "good". To fix this lock some of the marker positions to be not optimized. This is done in the MarkerProtocol.any file by setting OptX=OFF, OptY=OFF, OptZ=OFF so e.g.
 
 
+`CreateMarkerDriver RHEE (
+MarkerName= RHEE ,
+MarkerPlacement=Right.Leg.Seg.Foot,
+PlaceMarkerAt = HeelNode,
+OptX=OFF, OptY=OFF , OptZ=OFF,
+WeightX=1.0,WeightY=1.0,WeightZ=1.0,
+UseC3DWeightResiduals=ON
+) = {
+  sRelOpt =  {-0.025, 0.01, -0.0};
+};`
 
 
 ## How to change my model when the lab coordinate system is different from that of the default MoCap model?

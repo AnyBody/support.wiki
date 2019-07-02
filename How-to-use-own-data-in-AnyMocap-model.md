@@ -60,7 +60,7 @@ In this study, the motion will come from the previously generated .txt files and
 
 There are two aspects, in order to setup a new protocol or gait lab, you need to adjust the forceplates in the environment file and the markersetup in the modelsetup. If you have done that and want to simulate different trials, you need to adapt the trialspecific data.
 
-An easy way to get an overview of which data you have in the C3D file is to use the program Mokka, it also you to easily load the C3D and browser and visualize it's data. Mokka can be found at this link  [Mokka](https://biomechanical-toolkit.github.io/mokka/)
+An easy way to get an overview of which data you have in the C3D file is to use the program Mokka, it also allows you to easily load the C3D file and browser and visualize it's data. Mokka can be found at this link  [Mokka](https://biomechanical-toolkit.github.io/mokka/)
 
 
 Let's start with the Forceplates

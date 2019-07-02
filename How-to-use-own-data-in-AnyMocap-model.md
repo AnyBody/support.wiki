@@ -450,7 +450,7 @@ This means you don’t have enough drivers for your model. It might be that you 
 
 ##  Kinematic analysis fails with "indefinite positions"
 
-This is the same reason and cure as in a is kinematically unconstrained model see above. This can happen e.g. in a model with only one marker on entire upper-body, such a model will be undetermined for pelvis-thorax rotations and head motion and extra drivers is needed. 
+This is the same reason and cure as in a kinematically unconstrained model see above. This can happen e.g. in a model with only one marker on entire upper-body, such a model will be undetermined for pelvis-thorax rotations and head motion and extra drivers is needed. 
 
 ## Kinematic analysis fails
 

@@ -66,11 +66,13 @@ Let's start with the Forceplates
 
 The standard setup is using force plates of the type 4. Please look at C3D.org to read more about force plate types. You can create your own force plates type, but the most common plates are already setup in AnyBody. If you look into your C3D under Forceplate and Type you will see how many and what type you have. If you have a different type than type 4 you have to change a couple things.
 
+If you are in doubt which plates you have then load the model and expand the ModelTree like on image below, in this case 3 plates of type 4  can be seen (if the model fails to load due to the wrong plates types out-comment the plates temporarily).
+![ForcePlateType](https://user-images.githubusercontent.com/1162500/60489509-d2664c80-9ca4-11e9-91b9-ef4c1d18afed.png)
+
 There are two different options, you can use the AutoDetection or the basic version. AutoDetection is generally used to detect which foot (left or right) is in contact with the specific force plate automatically. So you should try to use the AutoDetection. Otherwise, if you use the basic version you need to modify this file yourself. Therefore you need to know which segment of the human body is in contact with the specific force plate. So there is no concept of 'automatic detection' when you use this file.
 
-Another important aspect is if the force plates are using a calibration matrix or not. You can see that also in the C3D file under Force_Platform (or similar).
+Another important aspect is if the force plates are using a calibration matrix or not. You can see that also in the C3D file under Force_Platform (or similar). 
 
-![forceplate](data:image)
 
 AutoDetection:
 + What type of force plates do you have?

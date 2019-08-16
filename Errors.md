@@ -2,7 +2,7 @@
 
 When you get an error message in the AnyBody Modeling System, you will get an explanation of what happened. If this explanation is not sufficient, you can find additional info on the errors in the Reference Manual, in the Forum here at AnyScript.Org or in the following section:
 
-## SPLine OOSol
+## OBJ.LIB.OOS1
 
 0.0.2) ...Kinematic analysis completed. The kinematic constraints have been resolved. ERROR(OBJ.LIB.OOS1) : D:/Anybody/..l/MuscleDef.any : infraspinatus_1.SPLine : Unexpected exception in the library OOSol : OOSol exception : MISSING MESSAGE.
 

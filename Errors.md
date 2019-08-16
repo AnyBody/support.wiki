@@ -14,7 +14,7 @@ Position analysis failed : 99 independent constraints and 100 unknowns - attempt
 
 That means there are more degrees of fredom than drivers in the model. If it is a marker driven model, it surely means that there are not enough markers. Otherwise a driver is missing. If the difference between independent constraints and unknowns is 1, it means that one driver direction is missing.
 
-##Wrong initialization of AnyVarRef
+## Wrong initialization of AnyVarRef
 
 ERROR(OBJ.DES1) : C:/.../LegCal1.any  : LegCalibrationStudy1.Internal_dependency  : Wrong initialization of AnyVarRef linking to value Lfbar in study LegCalibrationStudy1 : Dependency (Right-hand side or internal dependency) may be evaluated later than this AnyVarRef object. This is not allowed, because it could override the AnyVarRef value transfer. Location of Lfbar : C:\...\AMMRV1.4\Body\AAUHuman\LegTD\MusPar.any(827)
 

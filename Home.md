@@ -32,7 +32,6 @@ More Tips & Tricks can be found on the [AnyBody YouTube channel](http://www.yout
 * [[How to add a rotating camera to record a model]]
 * [Add ground reaction force prediction to a model](https://github.com/AnyBody/GRF-prediction)
 * [[Caching the result of muscle calibration]]
-* [[Including a custom Pelvis scaling function into your model]]
 
 
 ## Model and Validation:

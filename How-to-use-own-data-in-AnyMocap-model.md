@@ -59,7 +59,16 @@ In this study, the motion will come from the previously generated .txt files and
 
 # How to setup the model?
 
-There are two aspects, in order to setup a new protocol or gait lab, you need to adjust the forceplates in the environment file and the markersetup in the modelsetup. If you have done that and want to simulate different trials, you need to adapt the trialspecific data.
+First you need to make a copy of the existing model and rename the files:
+1. Make a copy of the existing "S1" folder (found in "MocapExamples\Plug-in-gait_MultiTrial_StandingRef\Subjects\S1") model folder (this text fits on the multi trial example in AMMR) and rename the folder from e.g. "S1"  to "MySubjectXX"
+2. Then you need to copy your C3D file into the folder "c3d_files" be aware of the name of your c3d file it will be needed in the next step the file name could be in the form "MySubjectXX_MyTrialName".
+3. In the "Subjects/MySubjectXX" folder modify the name of the trial from "S1_FlywheelSquat"  to "MySubjectXX_MyTrialName"
+4. Now you have the basic files created and can continue with modifying them to fit the data, the main file to load is "Subject/MySubjectXX/MySubjectXX_MyTrialName/Main.any"
+5. The model we have used here as a starting point expects a standing trial to be present, in case you do not have this open the "TrialSpecific.any" file and out-comment the line " LoadParametersFrom = {"S1_StandingRef"};"
+
+If you now try to load this file ("MocapExamples/Plug-in-gait_MultiTrial_StandingRef/Subjects/MySubjectXX/MySubjectXX_MyTrialName/Main.any") it will most likely not work for two reasons, the model will expect the marker protocol to be the same as in the AMMR sample file which is likely not to be the case so it will complain that it can not find interpolation data for makers. Secondly the force-plate setup may be different so this needs to be changed. In addition to this subject data and gravity direction needs to be changed but this will not prevent the model from loading.  
+
+Let's start with the force plates, in order to setup a new protocol or gait lab, you need to adjust the forceplates in the environment file and the markersetup in the modelsetup. If you have done that and want to simulate different trials, you need to adapt the trialspecific data.
 
 An easy way to get an overview of which data you have in the C3D file is to use the program Mokka, it also allows you to easily load the C3D file and browser and visualize it's data. Mokka can be found at this link  [Mokka](https://biomechanical-toolkit.github.io/mokka/)
 

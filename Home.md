@@ -46,6 +46,7 @@ More Tips & Tricks can be found on the [AnyBody YouTube channel](http://www.yout
 * [[How to make a KneeBend Model from a template]]
 * [[How to use the AnyBody-GlasgowMaastricht foot model (Foot-GM)]]
 * [[GRF-prediction trouble shooting]]
+* [[Connecting an exo skeleton to a human model]]
 
 ## Webcast Examples:
 * [[Example from the exoskeleton webcast]]

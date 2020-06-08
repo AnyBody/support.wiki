@@ -1,0 +1,31 @@
+
+Please note that there are two steps in this modeling task, kinematics and kinetics:
+
+### Kinematics:
+First you will have to connect the EXO and the human kinematically. Here you need to make up your mind if you want this connection to be kinematically determined or not.
+
+Kinematic determined: If you go for a kinematic determined solution you will need to add exactly the same amount of constraints between the EXO and the human as you have dof in the EXO. So as example an EXO with two parts connected by a revolute joint would need exactly 7 constraints to the human for it to work.
+
+Kinematic overdetermined: If you want the to capture sliding between the EXO and the human better you may want to use an over determined approach so add more constraints between EXO and human but have these as soft then the solver will make a compromise between them.
+
+Make sure to have no reactions to be on when you create these drivers (Reaction.Type= {Off})
+
+
+The following approach can be used to attach an exo to the human, it is important to keep a running model and not to attempt the full solution from the start. So the idea is to start which something that runs, then gradually work towards the human EXO connection wanted, always keeping a model that run kinematically.
+
+1. Make sure the human model run kinematically
+2. Bring the EXO into the model
+3. Adjust r0 and axes0 of EXO model to match human position
+4. Add drivers to ALL DOF in EXO
+5. Ensure the model run kinematically, this model will not have any human EXO connection
+6. Create drivers between pelvis and equivalent EXO segment, remove equivalent drivers from previous step, check that model runs. So if you add 6 constraints between EXO and human remove the equivalent 6 drivers added in step 4.
+7. Remove hip drivers from EXO model replace them by connection to the human, ensure the model is running.
+8. Continue this approach until EXO is driven by human motion, for each change ensure the model is running
+
+
+
+### Kinetics:
+Here you need to ensure forces are transmitted correctly
+
+The best approach is to create conditional contact muscles between the human and the exo, the best place to look for how this is done is in the SeatedHuman model in the file "Support.any" file. There is also a wiki entry on the subject please see
+[Wiki on contact muscles](https://github.com/AnyBody/support/wiki/All-about-FrictionContactMuscles)

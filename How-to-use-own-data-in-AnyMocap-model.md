@@ -20,7 +20,7 @@
     + [How to run MotionAndParameterOptimizationModel process using MoCap model if there are some missing markers on the upper body?](#how-to-run-motionandparameteroptimizationmodel-process-using-mocap-model-if-there-are-some-missing-markers-on-the-upper-body)
     + [When i run the parameter optimization it fails](#When-i-run-the-parameter-optimization-it-fails)
     + [How to change my model when the lab coordinate system is different from that of the default MoCap model?](#how-to-change-my-model-when-the-lab-coordinate-system-is-different-from-that-of-the-default-mocap-model)
-    + [When i run InverseDynamics i get a KKT error, or the error "Muscle recruitment solver: solver aborted after maximum number of iterations"](#When-i-run-InverseDynamics-i-get-a-KKT-error,-or-the-error-"Muscle-recruitment-solver:-solver-aborted-after-maximum-number-of-iterations) 
+    + [When i run InverseDynamics i get a KKT error, or the error "Muscle recruitment solver: solver aborted after maximum number of iterations"](#When-i-run-InverseDynamics-i-get-a-KKT-error-or-a-Muscle-recruitment-solver-error) 
 
 
 
@@ -526,7 +526,9 @@ You just need to change the gravity direction of the 'AnyBodyStudy InverseDynami
    Gravity = {0, 0, -9.81};
 ```
 
-## When i run InverseDynamics i get a KKT-error or the error "Muscle recruitment solver: solver aborted after maximum number of iterations
+
+
+## When i run InverseDynamics i get a KKT error or a Muscle recruitment solver error
 
 These two error means that the recruitment solver failed to find a way to create balance in the model. The typical cause for this is missing boundary conditions in the model. 
 
@@ -536,7 +538,8 @@ These two error means that the recruitment solver failed to find a way to create
 + If the joint angles are too extreme the recruitment may fail, since the muscles may not have good moment arms.
 + If the model is using GRF prediction it can help to change the muscle recruitment criterion to be power 2 instead of the default power of 3. This can be done by adding the line "Main.Studies.InverseDynamicStudy.InverseDynamics.Criterion.Power=2"  in the LabSpecific.any file. 
 + In the ModelTree locate the study, then right click and select "Object description" this will give a list of all drivers, joints etc in the current study, it will also provide a list of all active reactions etc., this might help.
-+ If you have some extra items in the model segments joints etc., make sure these have enough reactions ensure that all DOF in the model can either be balanced by a muscle or a reaction force.
++ If you have some extra items in the model segments joints etc. make sure these have enough reactions ensure that all DOF in the model can either be balanced by a muscle or a reaction force.
+
 
 
 

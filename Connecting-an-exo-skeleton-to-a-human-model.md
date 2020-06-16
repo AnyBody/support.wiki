@@ -33,4 +33,22 @@ After having supplied the torque to the EXO contact between the EXO and the huma
 The best approach is to create conditional contact muscles between the human and the exo, the best place to look for how this is done is in the SeatedHuman model in the file "Support.any" file. There is also a wiki entry on the subject please see
 [Wiki on contact muscles](https://github.com/AnyBody/support/wiki/All-about-FrictionContactMuscles)
 
+### Alternative approach
+Instead of having rigid kinematic connections between the EXO and the human, you can also use force dependent motion (FDK)  [Tutorial on Force Dependent Motion](https://anyscript.org/tutorials/ForceDependentKinematics/index.html)to calculate the motion between EXO and human and the loads being transferred. This is a more advanced approach and it also a computationally more expensive than the approach outlined above, so it should only be used if the small motion between EXO and human is of particular interest. It also requires the combined stiffness of EXO/Human in contact areas to be estimated and applied in the model. Using this approach for all DOF between EXO and human removes the need for conditional contact muscles, the contact forces will eventually all be replaced by spring forces.
+
+The steps are the same as above but with additional steps towards the end
+
+1. Make sure the human model run kinematically
+2. Bring the EXO into the model
+3. Adjust r0 and Axes0 of EXO model to match human position (Note this do not need to be a 100% exact since r0 and Axes0 only serves as the initial guess for the kinematics nothing else)
+4. Add drivers to ALL DOF in EXO (use e.g. these objects AnyKinLinear, AnyKinRotational AnyKinEqSimpleDriver) 
+5. Ensure the model run kinematically, this model will not have any human EXO connection
+6. Create measures and drivers between pelvis and equivalent EXO segment (use e.g. these objects AnyKinLinear, AnyKinRotational AnyKinEqSimpleDriver), remove equivalent drivers from previous step, check that model runs. So if you add 6 constraints between EXO and human remove the equivalent 6 drivers added in step 4.
+7. Remove hip drivers from EXO model replace them by connection to the human, ensure the model is running.
+8. Continue this approach until EXO is driven by human motion, for each change ensure the model is running
+9. Determine how many of the 7 DOF you would like to have determined by FDK, it does not need to be all of them.
+10. For the selected DOF change the Constraint.Type in the drivers from step 6 and 8 from "Hard" to "ForceDep"
+11. Create kinematic measures between EXO and Human in the EXO/human contact areas (AnyKinLinear) and supply  AnyForce objects representing combined stiffness of EXO and human soft tissue in this region, this will essentially be springs in the model. 
+12. In the AnyBodyStudy remember to  set the ForceDepKinOnOff  to "On", in the InverseDynamic folder, default is "Off".
+13. Introduce the ForceDep gradually,this will make it easier to understand and debug. 
 

@@ -11,7 +11,7 @@ Kinematic overdetermined: If you want the to capture sliding between the EXO and
 Make sure to have no reactions to be on when you create these drivers (Reaction.Type= {Off})
 
 
-The following approach can be used to attach an exo to the human, it is important to keep a running model and not to attempt the full solution from the start. So the idea is to start which something that runs, then gradually work towards the human EXO connection wanted, always keeping a model that runs kinematically.
+The following approach can be used to attach an exo to the human, it is important to keep a running model and not to attempt the full solution from the start. So the idea is to start which something that runs, then gradually work towards the human EXO connection wanted, always keeping a model that runs kinematically. The steps below will create a model which makes the EXO follow the human motion in sync, note that this is just the motion and you can control the applied EXO torques as desired.
 
 1. Make sure the human model run kinematically
 2. Bring the EXO into the model
@@ -27,5 +27,10 @@ The following approach can be used to attach an exo to the human, it is importan
 ### Kinetics:
 Here you need to ensure forces are transmitted correctly
 
+First you will need to supply  a torque to the EXO. This can be supplied using e.g. AnyForce object applied on the EXO joint, you can create interpolation functions to represent any torque angle relation (AnyFunInterPol)
+
+After having supplied the torque to the EXO contact between the EXO and the human need to be created.
 The best approach is to create conditional contact muscles between the human and the exo, the best place to look for how this is done is in the SeatedHuman model in the file "Support.any" file. There is also a wiki entry on the subject please see
 [Wiki on contact muscles](https://github.com/AnyBody/support/wiki/All-about-FrictionContactMuscles)
+
+

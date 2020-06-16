@@ -11,14 +11,14 @@ Kinematic overdetermined: If you want the to capture sliding between the EXO and
 Make sure to have no reactions to be on when you create these drivers (Reaction.Type= {Off})
 
 
-The following approach can be used to attach an exo to the human, it is important to keep a running model and not to attempt the full solution from the start. So the idea is to start which something that runs, then gradually work towards the human EXO connection wanted, always keeping a model that run kinematically.
+The following approach can be used to attach an exo to the human, it is important to keep a running model and not to attempt the full solution from the start. So the idea is to start which something that runs, then gradually work towards the human EXO connection wanted, always keeping a model that runs kinematically.
 
 1. Make sure the human model run kinematically
 2. Bring the EXO into the model
 3. Adjust r0 and axes0 of EXO model to match human position
-4. Add drivers to ALL DOF in EXO
+4. Add drivers to ALL DOF in EXO (use e.g. these objects AnyKinLinear, AnyKinRotational AnyKinEqSimpleDriver) 
 5. Ensure the model run kinematically, this model will not have any human EXO connection
-6. Create drivers between pelvis and equivalent EXO segment, remove equivalent drivers from previous step, check that model runs. So if you add 6 constraints between EXO and human remove the equivalent 6 drivers added in step 4.
+6. Create measures and drivers between pelvis and equivalent EXO segment (use e.g. these objects AnyKinLinear, AnyKinRotational AnyKinEqSimpleDriver), remove equivalent drivers from previous step, check that model runs. So if you add 6 constraints between EXO and human remove the equivalent 6 drivers added in step 4.
 7. Remove hip drivers from EXO model replace them by connection to the human, ensure the model is running.
 8. Continue this approach until EXO is driven by human motion, for each change ensure the model is running
 

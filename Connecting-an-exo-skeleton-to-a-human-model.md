@@ -15,7 +15,7 @@ The following approach can be used to attach an exo to the human, it is importan
 
 1. Make sure the human model run kinematically
 2. Bring the EXO into the model
-3. Adjust r0 and axes0 of EXO model to match human position
+3. Adjust r0 and Axes0 of EXO model to match human position (Note this do not need to be a 100% exact since r0 and Axes0 only serves as the initial guess for the kinematics nothing else)
 4. Add drivers to ALL DOF in EXO (use e.g. these objects AnyKinLinear, AnyKinRotational AnyKinEqSimpleDriver) 
 5. Ensure the model run kinematically, this model will not have any human EXO connection
 6. Create measures and drivers between pelvis and equivalent EXO segment (use e.g. these objects AnyKinLinear, AnyKinRotational AnyKinEqSimpleDriver), remove equivalent drivers from previous step, check that model runs. So if you add 6 constraints between EXO and human remove the equivalent 6 drivers added in step 4.

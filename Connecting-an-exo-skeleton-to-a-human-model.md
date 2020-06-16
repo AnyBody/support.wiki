@@ -36,7 +36,7 @@ The best approach is to create conditional contact muscles between the human and
 ### Alternative approach
 Instead of having rigid kinematic connections between the EXO and the human, you can also use force dependent motion (FDK)  [Tutorial on Force Dependent Motion](https://anyscript.org/tutorials/ForceDependentKinematics/index.html)to calculate the motion between EXO and human and the loads being transferred. This is a more advanced approach and it also a computationally more expensive than the approach outlined above, so it should only be used if the small motion between EXO and human is of particular interest. It also requires the combined stiffness of EXO/Human in contact areas to be estimated and applied in the model. Using this approach for all DOF between EXO and human removes the need for conditional contact muscles, the contact forces will eventually all be replaced by spring forces.
 
-The steps are the same as above but with additional steps towards the end
+The steps 1-8 are the same as above but with additional steps towards the end
 
 1. Make sure the human model run kinematically
 2. Bring the EXO into the model

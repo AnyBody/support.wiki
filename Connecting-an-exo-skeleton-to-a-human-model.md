@@ -21,6 +21,7 @@ The following approach can be used to attach an exo to the human, it is importan
 6. Create measures and drivers between pelvis and equivalent EXO segment (use e.g. these objects AnyKinLinear, AnyKinRotational AnyKinEqSimpleDriver), remove equivalent drivers from previous step, check that model runs. So if you add 6 constraints between EXO and human remove the equivalent 6 drivers added in step 4.
 7. Remove hip drivers from EXO model replace them by connection to the human, ensure the model is running.
 8. Continue this approach until EXO is driven by human motion, for each change ensure the model is running
+9. Remove all reactions from the drivers/constraints added by setting Reaction.Type={Off} forces can be transmitted by contact elements, default is that they are "On"
 
 #### Overdetermined Kinematics
 It is possible to use overdetermined kinematics to define the connection between the human and the EXO. This can allow a motion between the EXO and the human to occur see [Kinematic tutorial ](https://anyscript.org/tutorials/Making_things_move/index.html). 
@@ -38,6 +39,9 @@ Here you need to ensure forces are transmitted correctly
 First you will need to supply  a torque to the EXO. This can be supplied using e.g. AnyForce object applied on the EXO joint, you can create interpolation functions to represent any torque angle relation (AnyFunInterPol)
 
 After having supplied the torque to the EXO contact between the EXO and the human need to be created.
+
+Note than in AnyBody you can choose to separate reactions from your kinematic constraints, here we use the conditional contact elements to create the interface forces, and it is possible to have more contact forces than you have kinematic constraints, the reactions in the drivers has been disabled in previous step.
+
 The best approach is to create conditional contact muscles between the human and the exo, the best place to look for how this is done is in the SeatedHuman model in the file "Support.any" file. There is also a wiki entry on the subject please see
 [Wiki on contact muscles](https://github.com/AnyBody/support/wiki/All-about-FrictionContactMuscles)
 

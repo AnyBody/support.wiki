@@ -4,13 +4,13 @@ Please note that there are two steps in this modeling task, kinematics and kinet
 ### Kinematics:
 First you will have to connect the EXO and the human kinematically. Here you need to make up your mind if you want this connection to be kinematically determined or not.
 
-Kinematic determined: If you go for a kinematic determined solution you will need to add exactly the same amount of constraints between the EXO and the human as you have dof in the EXO. So as example an EXO with two parts connected by a revolute joint would need exactly 7 constraints to the human for it to work.
+Determined kinematic: If you go for a kinematic determined solution you will need to add exactly the same amount of constraints between the EXO and the human as you have dof in the EXO. So as example an EXO with two parts connected by a revolute joint would need exactly 7 constraints to the human for it to work.
 
-Kinematic overdetermined: If you want the to capture sliding between the EXO and the human better you may want to use an over determined approach so add more constraints between EXO and human but have these as soft then the solver will make a compromise between them.
+Overdetermined kinematic: If you want the to capture sliding between the EXO and the human better you may want to use an over determined approach so add more constraints between EXO and human but have these as soft then the solver will make a compromise between them.
 
 Make sure to have no reactions to be on when you create these drivers (Reaction.Type= {Off})
 
-
+#### Determined kinematics
 The following approach can be used to attach an exo to the human, it is important to keep a running model and not to attempt the full solution from the start. So the idea is to start which something that runs, then gradually work towards the human EXO connection wanted, always keeping a model that runs kinematically. The steps below will create a model which makes the EXO follow the human motion in sync, note that this is just the motion and you can control the applied EXO torques as desired.
 
 1. Make sure the human model run kinematically
@@ -22,7 +22,15 @@ The following approach can be used to attach an exo to the human, it is importan
 7. Remove hip drivers from EXO model replace them by connection to the human, ensure the model is running.
 8. Continue this approach until EXO is driven by human motion, for each change ensure the model is running
 
+#### Overdetermined Kinematics
+It is possible to use overdetermined kinematics to define the connection between the human and the EXO. This can allow a motion between the EXO and the human to occur see [Kinematic tutorial ](https://anyscript.org/tutorials/Making_things_move/index.html). 
 
+The process of doing this is the same as for determined kinematics, but there are these differences:
+1. The constraints in the drivers needs to be made not "Hard" but "Soft"   e.g. `CType = {Soft, Soft, Soft}`
+2. The solver in the study needs to be changed to use the overdetermined solver.
+ `  InitialConditions.SolverType = KinSolOverDeterminate;
+    Kinematics.SolverType = KinSolOverDeterminate;`
+3. More constraints can be added to make it overdetermined, and the solver will then distribute the error between the drivers. 
 
 ### Kinetics:
 Here you need to ensure forces are transmitted correctly

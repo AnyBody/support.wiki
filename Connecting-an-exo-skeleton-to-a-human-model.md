@@ -36,7 +36,9 @@ The process of doing this is the same as for determined kinematics, but there ar
 ### Kinetics:
 Here you need to ensure forces are transmitted correctly
 
-First you will need to supply  a torque to the EXO. This can be supplied using e.g. AnyForce object applied on the EXO joint, you can create interpolation functions to represent any torque angle relation (AnyFunInterPol)
+First you will need to supply  a torque to the EXO. This can be supplied using e.g. AnyForce object applied on the EXO joint, you can create interpolation functions to represent any torque angle relation (AnyFunInterPol), this is a passive model.
+
+Alternatively to adding an elastic passive force like above you can also apply an optimal force/torque, this can be done by the use of an AnyReacForce object on the DOF in the EXO you would like to carry the loads. This will essentially create an optimal force with no cost in the muscle recruitment, you can see this an as optimal controlled engine. It will not change motion but carry all loads on the specific DOF. By examining the output from this object  (Force/moment) and the motion in the DOF it was added on, you can get an idea on how if a passive spring can be created to do the same.
 
 After having supplied the torque to the EXO contact between the EXO and the human need to be created.
 

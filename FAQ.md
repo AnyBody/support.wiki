@@ -216,6 +216,9 @@ Yes. In the chart view, when you click the "Copy to clipboard" icon, you are pre
 
 # Repository specific
 
+## What are the units of the models in AMMR? 
+The AMMR models use SI units, so meters, newtons, kg, seconds. The modeling system do not as such have units this comes indirectly through the models, we do not recommend to change the units of the models to be different than SI.
+
 ## Where can I find the unscaled/standard parameters of the body (segments size and mass)?
 
 When the model is scaled the scaling parameters are all included in the AnyMan file. There is a version of this AnyMan file used as reference, it contains the size and mass of all segments set to their unscaled value. It also contains the total unscaled weight and hight of the body. This file can be found in Body/AAUHuman/Scaling/AnyFamily/AnyMan.any.

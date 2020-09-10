@@ -1,4 +1,4 @@
-###General Introduction into the AnyBody Modeling System:
+### General Introduction into the AnyBody Modeling System:
 
 1.	The AnyBody Modeling System is a **MusculoSkeletal Modeling System** for bio-mechanical simulations analyzing reactions within the human body or between the human body and an environment. Environment can be
   * something within (implant, e.g. knee or hip device),
@@ -15,7 +15,7 @@
 3.	AnyBody uses **motion as input**:
   * the motion can be recorded in a Gait Lab. This can be done using Vicon, the most common **motion capture** (MoCap) system, but AnyBody can handle of course MoCap data from many other systems (everything in C3D format).
   * In AnyBody you can also **define your own motion** by defining initial joint angles and joint velocities manually.
-  *In many cases, the motion is simply defined by the human body’s connection with the environment, for instance by attaching the feet to the pedals of a bicycle. That means MoCap is not obligatory, however, makes it easier for difficult and complex motions.
+   * In many cases, the motion is simply defined by the human body’s connection with the environment, for instance by attaching the feet to the pedals of a bicycle. That means MoCap is not obligatory, however, makes it easier for difficult and complex motions.
 
 
 4.	AnyBody uses **external forces as Input** to simulate the internal loads in the body, however, AnyBody is also able to predict contact and ground reaction forces using conditional contact.

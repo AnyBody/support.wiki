@@ -81,7 +81,7 @@ If you have a full body model you will also need a reaction to the environment t
 
 ## How should the force output from the joint be interpreted?
 
-Answer: The reaction forces displayed in a joint are always given wrt to the first mentioned coordinate system used in the joint definition, so if in doubt you need to locate the joint definition. If looking at the hip joint these forces are displayed in the local frame of the femur and not in the frame of the pelvis. Since the hip joint is a spherical joint it has three components in the reactions: Reaction.Fout[0], Reaction.Fout[1] and Reaction.Fout[2]. Component [0] refer to the first axis (X in this case), components [1] refer to the second axis (Y in this case) and component [2] refer to the third axis (Z in this case). You can see in the legend box of the graph which colours correspond to which component. In case of a revolute joint there would be five constraints, three forces and two moments.
+Answer: Please see this description [How should the force output from the joint be interpreted](https://github.com/AnyBody/support/wiki/All-about-Kinetics#how-should-the-force-output-from-the-joint-be-interpreted)
 
 ## I have a different force plate setup than used in the applications of the repository what should I do?
 

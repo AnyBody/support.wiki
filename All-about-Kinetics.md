@@ -44,9 +44,7 @@ The spine rhythm matrix does not represent the stiffness of the spine. Actually 
 ## Why is it ok to have a reaction force between the pelvis and environment if you have measured ground reaction forces?
 If you have a full body model you will also need a reaction to the environment to take up residual forces, in principle this residual should be zero but this will never the cased due to differences in kinematics, anthropometry, and skin artefacts, measuring noise also plays a role. If looking at a model with only the legs and the pelvis the issues are the same but in this case the reaction force will carry both the residual and the missing forces between the pelvis and the upper body.
 
-In a MoCap driven model, the residual force can be found in the ModelEnvironmentConnection:
-
-Main.Studies.InverseDynamicStudy.Output.ModelEnvironmentConnection.JointsAndDrivers.JntDriverTrunk.Reaction.Fout
+In a MoCap driven model, the residual force can be found in the ModelEnvironmentConnection
 
 ## How should the force output from the joint be interpreted?
 All joints are equipped with a folder "Constraints.Reaction.RefFrameOutput"  this folder contains the force and moment in the reference frames used by the joint.

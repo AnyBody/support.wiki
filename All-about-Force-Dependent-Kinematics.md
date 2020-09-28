@@ -4,6 +4,7 @@
 + [If the model fails with a kinematic error](#if-the-model-fails-with-a-kinematic-error)
 + [AnyForceSurfaceContact](#anyforcesurfacecontact)
 + [Introduce FDK stepwise](#introduce-fdk-stepwise)
++ [How to monitor the FDK convergence](#monitor-fdk-convergence)
 + [More Info](#more-info)
 
 ## If the model fails with a Newton relaxation too small. (final force error = XXX) please consider these points
@@ -95,6 +96,9 @@ The PressureModule in the contact model is a value in N/m^3The contact model is 
 
 The convergence of the Newton algorithm depends a lot on the initial guess and the smoothness of the problem. Typically non-smoothness can arise from the surface contact.
 
+
+## How to monitor the FDK convergence
+The residual force/moment on the DOF's with FDK can be seen in the Constraints.Reaction.RefFrameOutput of the DOF in the ModelTree. Find the DOF which has FDK applied in the ModelTree and locate the Constraints.Reaction.RefFrameOutput), initially when the analysis is starting the values will be high and you will then see these values decreasing gradually, the FDK step has converged when all FDK DOF reactions are less than the InverseDynamics.ForceTol defined in the study.
 
 ## Does the initial guess on the position of the FDK DOF make a difference
 

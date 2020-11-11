@@ -72,9 +72,9 @@ If the kinematic analysis fails and returns NaN it can be caused by these things
 Make the solution of the inverse problem stable?
 ---
 
-Sometimes it can cause troubles to resolve recruitment errors. In general recruitment errors can be caused by an inadequate muscles configuration or missing constraints, that leaves one or several dof. in the model unsupported. The way to resolve this kind of error is to introduce constraints to the joints until it becomes stable; this allows you to detect which dof. is causing the problem, and once this is detected you can address the right solution for it. Please also double cehck the direction of the gravity vector in your study.
+Sometimes it can cause troubles to resolve recruitment errors such error can be seen as e.g. "Muscle recruitment solver: solver aborted due to singular KKT matrix". In general recruitment errors can be caused by an inadequate muscles configuration or missing reactions, that leaves one or several dof. in the model unsupported. The way to resolve this kind of error is to introduce constraints to the joints until it becomes stable; this allows you to detect which dof. is causing the problem, and once this is detected you can address the right solution for it. Please also double check the direction of the gravity vector in your study. One way to add reactions while debugging is to use the AnyReacForce object.
 
-In the ModelTree locate the study, then right click and select "Object description" this will give a list of all drivers, joints etc in the current study, it will also provide a list of all active reactions etc., this migth help.
+In the ModelTree locate the study, then right click and select "Object description" this will give a list of all drivers, joints etc. in the current study, it will also provide a list of all active reactions etc., this might help.
 
 When using the 3 elements muscle model a common problem is to forget to run the [calibration sequence](https://github.com/AnyBody/support/wiki/FAQ#why-should-i-run-a-calibration-when-using-the-3-elements-muscle-model-and-how-does-it-work). Remember to select RunApplication in the operation tree to run the calibration.
 

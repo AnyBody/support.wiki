@@ -164,7 +164,7 @@ Output is as mentioned above a force and moment vector measured in globalref, so
  ```
 In the sample file named AnyForceMomentMeasure.any a small example can be found that illustrates this.
 
-File: AnyForceMomentMeasure.any
+[AnyForceMomentMeasure example.any](https://raw.githubusercontent.com/AnyBody/support/master/Wiki_Files/Kinetics/AnyForceMomentMeasure.any)
 
 ## Measure the moment created by the muscles around a joint degree of freedom in a certain coordinate system
 This small example show how to use the AnyForceMomentMeasure2 to measure the moment created by the muscles around a joint degree of freedom and responsible for the motion of this joint.

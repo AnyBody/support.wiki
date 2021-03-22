@@ -47,7 +47,7 @@ If you have a full body model you will also need a reaction to the environment t
 In a MoCap driven model, the residual force can be found in the ModelEnvironmentConnection
 
 ## How should the force output from the joint be interpreted?
-All joints are equipped with a folder "Constraints.Reaction.RefFrameOutput"  this folder contains the force and moment in the reference frames used by the joint.
+All joints are equipped with a folder "Constraints.Reaction.RefFrameOutput"  this folder contains the force and moment in the reference frames used by the joint. In a joint with two nodes output will be given for both frames, these data will be equal but opposite.
 
 These forces and moments are given in the global coordinate system, and can be transferred into local by multiplying by the rotation matrix of the reference frame in question. So for example:
 ```

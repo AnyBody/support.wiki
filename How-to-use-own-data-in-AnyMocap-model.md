@@ -23,7 +23,9 @@
     + [When i run InverseDynamics i get a KKT error, or the error "Muscle recruitment solver: solver aborted after maximum number of iterations"](#When-i-run-InverseDynamics-i-get-a-KKT-error-or-a-Muscle-recruitment-solver-error) 
 
 
-
+- [Mocap model check list](#mocap-model-check-list)
+   + [Kinematics](#Kinematics)
+   + [Kinetics](#Kinetics)
 
 
 
@@ -542,6 +544,15 @@ These are the typical reasons for this:
 + If you have some extra items in the model (segments joints etc.) make sure these have enough reactions ensure that all DOF in the model can either be balanced by a muscle or a reaction force.
 
 
+# Mocap model check list
 
+## Kinematics
++ Visual inspection of marker errors, look for drop out markers
++ Check that markers are attached to the correct bone
++ The hand segment can “flip” to fix it: Provide a better initial guess on the arm position, add a weak soft driver on the wrist joint dofs, this is normally done in the “ExtraDrivers.any” file.
 
-
+## Kinetics
++ Check that the foot predicts contact with the plate, the quickest way is too look at the plate transparency which changes when contact is detected
++ Check that the GRF either applied or predicted is within the foot contact area, look at the blue (cyan) colored sphere representing the CoP and the Red line representing the GRF
++ Check that gravity has the correct direction in the model, for a mocap model this is done in the LabSpecific.any file. 
++ Check the acceleration of the segments in the model by looking at the “rDDot” values. If there are spikes in the acceleration it can be a sign of a drop out marker. If the accelerations look’s noisy filtering with a lower cutoff frequency might be needed, this is controlled in the LabSpecific.any file.

@@ -28,15 +28,16 @@ It depends on the model. The ForceTol defines the maximal residual force in the 
 
 ## MaxNewtonStep
 
-This setting decided how far the FDK solver may go in one step. If the model has linear DOF a values of 1 means it can go 1 meter, this can create problems for the surface contact which may fall into a wrong solution for such big steps. So try to limit this value to something you think the surface contact can handle without that it penetrates too deep, so for example 0.001, if the value becomes to small it may slow down the analysis, so this is a tradeoff between speed and stability.
+This setting decided how far the FDK solver may go in one step. If the model has a linear DOF a values of 1 means it can go 1 meter, this can create problems for the surface contact which may fall into a wrong solution for such big steps. So try to limit this value to something you think the surface contact can handle without that it penetrates too deep, so for example 0.001, if the value becomes to small it may slow down the analysis, so this is a tradeoff between speed and stability.
 
 ## Choosing the FDK DOF
 
-It can have a major impact on your model, which DOF you choose to be controlled by FDK. Basically if you want to drive for example five DOF in a knee, it is a good idea to try to choose these measures in a way that they will change as little as possible when the model is running. This will make it easier for the solver to find the solution. In the same line of thought it can be important to add a gearing on the linear or rotational FDK dof, which can make them more "equal". This can be done by feeding the measure (either the linear or rotational) through a AnyKinMeasureLinComb with a constant in and then apply the FDK on this measure instead of the original measure.
+It can have a major impact on your model, which DOF you choose to be controlled by FDK. Basically if you want to drive for example five DOF in a knee, it is a good idea to try to choose these measures in a way that they will change as little as possible when the model is running. This will make it easier for the solver to find the solution. In the same line of thought it can be important to add a gearing on the linear or rotational FDK DOF, which can make them more "equal". This can be done by feeding the measure (either the linear or rotational) through a AnyKinMeasureLinComb with a constant in and then apply the FDK on this measure instead of the original measure.
 
-Note that when the solver is running it may change the FDK DOF as much as the MaxNewtonStep allows, and the MaxNewtonStep do not make a difference if the measure is linear or rotational, this is why i can be important to make a gearing so that influence of a change in a linear DOF is comparable with a similar change of a rotational DOF, doing this can significantly improve the convergence of the model.
+Note that when the solver is running it may change the FDK DOF as much as the MaxNewtonStep allows, and the MaxNewtonStep do not make a difference if the measure is linear or rotational, this is why it can be important to make a gearing so that influence of a change in a linear DOF is comparable with a similar change of a rotational DOF, doing this can significantly improve the convergence of the model.
 
-See example below, if the gearing needs to be larger or smaller than one depends on the problem
+See example below. 
+The gearing needs to be larger or smaller than one, depending on the problem.
 
 ```
 //Modify this to be your own rotational measure
@@ -46,7 +47,7 @@ AnyKinRotational rot ={
      AnyRefFrame  &ref2=.dummy;
 };
 //These lines makes a gearing on the rotational measure above
-//modify the Gearing to fit your problem and be aware of that ForceTol is now indirectly changed for this measure     
+//modify the Gearing to fit your problem and be aware that ForceTol is now indirectly changed for this measure     
 AnyKinMeasureLinComb RotGearing ={
       AnyKinRotational &ref=.rot ;
       AnyVar Gearing=2;
@@ -56,17 +57,12 @@ AnyKinMeasureLinComb RotGearing ={
 ```
 
 
-
-
-
-
-
-Please note that the gearing effectively alters the ForceTolerance
+Please note that the gearing effectively alters the ForceTol
 
 ## If the model fails with a kinematic error
 
 + Ensure that the model handles reasonable driver values of your FDK DOF. When solving for the solution the solver will alter these driver values seeking to remove the reactions, so it will try out many combinations of driver values. This means that it is important that the kinematic model is robust to such alterations.
-+ Use the Force recreate view or press CTRL + F12 while the model is running this forces the ModelView to update and it may provide some insight into which solution the solver is trying to find. 
++ Use the Force recreate view or press CTRL + F12 while the model is running. This forces the ModelView to update and it may provide some insight into which solution the solver is trying to find. 
 
 ## AnyForceSurfaceContact
 
@@ -78,21 +74,21 @@ If you are using AnyForceSurfaceContact contact make sure that the contact force
 + A segment with the second surface defined
 + A prismatic joint between the segment and fixed reference frame
 + A driver enforcing the prismatic joint to make the two surfaces start by having no contact continuing until there is a deep penetration.
-+ Then in the AnyForceSurfaceContact read out the result force and ensure that the force is not declining too rapidly after having reached peak force. This is important because the FDK solver may try out penetrations which are deep and it may cause the solution to get stuck on the “wrong” side of the surface. A simple solution can be to add extra surfaces below the real surface and create contact between these. They will act as a safety net, but should never be in contact when the solution has been found. After running a kinematic analysis also inspect the forces arising in the AnyForceSurfaceContact object for smoothness, if the curves appears jagged, the FDK solver will converge slowly or get stucked. In the same model also add a AnyDrawForceSurface so see the contact forces, this may reveal the problematic areas of the surface.
++ Then in the AnyForceSurfaceContact read out the result force and ensure that the force is not declining too rapidly after having reached peak force. This is important because the FDK solver may try out penetrations which are deep and it may cause the solution to get stuck on the “wrong” side of the surface. A simple solution can be to add extra surfaces below the real surface and create contact between these. They will act as a safety net, but should never be in contact when the solution has been found. After running a kinematic analysis also inspect the forces arising in the AnyForceSurfaceContact object for smoothness, if the curves appears jagged, the FDK solver will converge slowly or get stucked. In the same model also add a AnyDrawForceSurface to see the contact forces, this may reveal the problematic areas of the surface.
 
 
 ## AnyForceSurfaceContact: Does it matter which is the master and which the slave surface? And when should I use a Single Sided calculation?
 
-If you don’t use single sided contact, it should not make a difference which surface is master and which is slave. If the single sided calculation is switched on, only the surface of the slave is used to calculate the distance of the vertices of the master surface. So if one surface is smoother (in terms of surface normals) this should be chosen as slave surface.
+If you don’t use single sided contact, it should not make a difference which surface is master and which is slave. If the single sided calculation is switched on, only the surface of the slave is used to calculate the distance of the vertices of the master surface. So if one surface is smoother (in terms of surface normals) this should be chosen as the slave surface.
 
 ## AnyForceSurfaceContact: What is a good value for the Pressure Module in the definition of ForceSurfaceContact between a PE insert and a Cobalt-Chrome Implant?
 
-The PressureModule in the contact model is a value in N/m^3The contact model is implemented very close to the model mentioned in the paper of Bei and Fregly: Multibody dynamic simulation of knee contact mechanics. Here, a pressure is calculated using material properties as a function of a maximal penetration h. You can use the same theory for the calculation of the Pressure Module. As far as I remember the Abaqus contact model, this is closely related to the pressure overclosure. We often use values in the range around 1e11, reducing this if the solver fails to solve and checking the penetration. There is also a discussion on the forum about this topic. In particular for the knee, we 4e9 has been used.
+The PressureModule in the contact model is a value in N/m^3 The contact model is implemented very close to the model mentioned in the paper of Bei and Fregly: Multibody dynamic simulation of knee contact mechanics. Here, a pressure is calculated using material properties as a function of a maximal penetration h. You can use the same theory for the calculation of the Pressure Module. As far as I remember the Abaqus contact model, this is closely related to the pressure overclosure. We often use values in the range around 1e11, reducing this if the solver fails to solve and checking the penetration. There is also a discussion on the forum about this topic. In particular for the knee, 4e9 has been used.
 
 
 ## Introduce FDK stepwise
 
-+ When introducing FDK DOF to the model do this stepwise, one DOF at the time, and for each step ensure it runs as expected and that the solution is stable before introducing additional DOF with FDK
++ When introducing FDK DOF's to the model, do it stepwise, one DOF at the time, and for each step ensure it runs as expected and that the solution is stable before introducing additional DOF with FDK.
 
 
 ## My solution converges very slowly why?
@@ -102,7 +98,7 @@ The convergence of the Newton algorithm depends a lot on the initial guess and t
 
 ## How to monitor the FDK convergence
 
-The residual force/moment on the DOF's with FDK can be seen in the Constraints.Reaction.RefFrameOutput of the DOF in the ModelTree. Find the DOF which has FDK applied in the ModelTree and locate the Constraints.Reaction.RefFrameOutput), initially when the analysis is starting the values will be high and you will then see these values decreasing gradually, the FDK step has converged when all FDK DOF reactions are less than the InverseDynamics.ForceTol defined in the study. Monitoring these values might help you understand what goes on and why the FDK may not converge, it can also be used to discover how close the initial position of the FDK DOF (defined by it's driver) is to the equilibrium position.
+The residual force/moment on the DOF's with FDK can be seen in the Constraints.Reaction.RefFrameOutput of the DOF in the ModelTree. Find the DOF which has FDK applied in the ModelTree and locate the Constraints.Reaction.RefFrameOutput. Initially when the analysis is starting the values will be high and you will then see these values decreasing gradually, the FDK step has converged when all FDK DOF reactions are less than the InverseDynamics.ForceTol defined in the study. Monitoring these values might help you understand what goes on and why the FDK may not converge, it can also be used to discover how close the initial position of the FDK DOF (defined by it's driver) is to the equilibrium position.
 
 ## Does the initial guess on the position of the FDK DOF make a difference
 

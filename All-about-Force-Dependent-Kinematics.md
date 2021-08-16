@@ -18,12 +18,12 @@
 + If you increase the ForceTol it simply means that there will be a higher residual forces in the constraints you are trying to make zero or reduce to be below the limit you give in the ForceTol.
 + The remaining residual in the FDK dof can be seen in the driver function of the FDK DOF. Keep in mind that this error can be seen as an artificial reaction in the model which has no cost for the human model, so it is recommended to have it low.
 + There is a practical limit to how low the ForceTol can be, essentially the stiffer structures appearing around the FDK DOF the higher this tolerance needs to be because the kinematic tolerance cannot be infinitely small. The ForceTol cannot be smaller than the force difference arising from moving the FDK DOF with the magnitude of the kinematic tolerance.
-+ If the model fails at the first time step consider to alter the initial position of the DOF you have as FDK, so that the initial position is closer to where you expect the solution to end. Example: you have a revolute knee joint which should be FDK on one or several of the linear DOF. In the revolute joint you cannot alter the driver positions these will be zero always. So instead replace the joint with an AnyKinLinear and AnyKinRotational driven by an AnyKinEqSimpleDriver, in this way you can alter the DriverPos value to non-zero values that can be closer to the solution. If the model contains surface surface contact it can be a good idea to ensure a small amount of initial contact.
++ If the model fails at the first time step consider to alter the initial position of the DOF you have as FDK, so that the initial position is closer to where you expect the solution to end. Example: you have a revolute knee joint which should be FDK on one or several of the linear DOF. In the revolute joint you cannot alter the driver positions these will be zero always. So instead replace the joint with an AnyKinLinear and AnyKinRotational driven by an AnyKinEqSimpleDriver, in this way you can alter the DriverPos value to non-zero values that can be closer to the solution. If the model contains surface contact it can be a good idea to ensure a small amount of initial contact.
 
 
 ## What is a reasonable Value for the ForceTol? 
 
-It depends on the model. The ForceTol defines the maximal residual force in the degree FDK degree of freedom. So if the difference in the force in the range of the force tolerance results in a very small change in the kinematics, this value might be ok. For contact simulations, we are often quite happy using a tolerance of around 1N or even larger (10N).
+It depends on the model. The ForceTol defines the maximal residual force in the FDK degree of freedom. So if the difference in the force in the range of the force tolerance results in a very small change in the kinematics, this value might be ok. For contact simulations, we are often quite happy using a tolerance of around 1N or even larger (10N).
 
 
 ## MaxNewtonStep

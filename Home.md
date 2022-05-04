@@ -66,6 +66,7 @@ More Tips & Tricks can be found on the [AnyBody YouTube channel](http://www.yout
 * [[All about Finite Element interface]]
 * [[All about including a Python Hook]]
 * [[Animated GIF files from AnyBody]]
+* [[Creating/editing a C3D file]]
 
 
 ## Using AnyBody from external programs:

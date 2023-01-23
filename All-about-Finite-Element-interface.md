@@ -2,7 +2,7 @@
 
 ## I downloaded the program of "AnyBody-to-Abaqus" or "AnyBody-to-ANSYS", but cannot run it. There was a message indicating I don't have license for it.
 
-Try putting the license right next to the AnyFE....exe. Copy the existing license file and paste it into the same folder as the AnyFE2Abaqus or AnyFE2APDL.exe. In some cases it also helps renaming the license to just "license"!
+Try putting the license right next to the AnyFE....exe. Copy the existing license file and paste it into the same folder as the AnyFE2Abaqus or AnyFE2APDL.exe. The file needs to be renamed to "license.lic"!
 
 # Exporting STL
 

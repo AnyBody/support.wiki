@@ -5,7 +5,7 @@ In several cases not all boundary conditions in form of external forces have bee
 Typical applications can be found in the SeatedHuman demo example where the normal and frictional forces between a human and a seat are predicted.
 Other cases are the prediction of ground reaction forces as done in Jung et al 2013, Jung et al 2012, Buchner 2013, among others.
 
-In the ‘\AMMR\Body\AAUHuman\ToolBox\FrictionContactMuscles\’ folder, there are several AnyScript files which can be used for the modeling of the normal and frictional contact forces.
+In the ‘AMMR\Tools\ModelUtilities\FrictionContactMuscles’ folder, there are several AnyScript files which can be used for the modeling of the normal and frictional contact forces.
 
 In many applications we want to predict these forces and AnyBody can do that by regarding those unknown forces as 
 AnyGeneralMuscle forces. Then all unknown forces can be solved by the muscle recruitment optimization process.

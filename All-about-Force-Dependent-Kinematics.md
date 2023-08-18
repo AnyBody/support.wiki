@@ -66,7 +66,7 @@ Please note that the gearing effectively alters the ForceTol
 
 ## AnyForceSurfaceContact
 
-If the surface has thin parts is a good idea to remove the backside of the surface so that it becomes open. This ensures that the forces will continue to grow as the surfaces are compressed into each other. If the surface is thin it will at a certain point be "pushed" out on the backside, using open surfaces prevent this and ensures that the FDK solver can find the correct solution.
+If the surface has thin parts is a good idea to remove the backside of the surface so that it becomes open. This ensures that the forces will continue to grow as the surfaces are compressed into each other. If the surface is thin it will at a certain point be "pushed" out on the backside, using open surfaces prevent this and ensures that the FDK solver can find the correct solution. If the surfaces has no backside it becomes important that they do not initially have a lot of contact (depends on boundingbox size), the solver has a "history" built in. Imagine two open surfaces pushed all the way through as the first frame of the analysis, this would predict zero contact. If on the other hand the same surface had started outside  with no contact and gradually pushed through it would have been ok. So for open surfaces try to start the model with little or no contact.  
 
 If you are using AnyForceSurfaceContact contact make sure that the contact force works as intended. This can be done simply by creating a standalone model consisting of
 
